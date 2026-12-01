@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-11-27（EZVideoRepair 德语产品页与官网安装包）
+> 最后更新：2026-12-01（FlowBlock 与 HiLaR 的 AAAI 2027 标记）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -467,3 +467,7 @@ nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact �
 - 繁体中文产品页独立使用 `ui-demo-zh-hant.mp4`、`ui-poster-zh-hant.jpg` 和 `screens/zh-hant/` 下的四张界面截图。维护源码、生成及录制步骤见 `docs/ezvideorepair-product-page.md`。
 - 八语官网下载按钮和结构化数据共用 0.0.7（8）安装包，SHA-256 为 `5d1552748bda5564e8372068875e6d92a67dddad2e28ce8054d95263dedcce00`，文件大小为 89,167,337 字节。
 - 繁体中文实录为 1600 × 900、17 秒、408 帧 H.264。23 条路由的源码与产物逐字节一致，验证 73 个本地路径及页内锚点。Chrome 在 320 至 1440 像素间的七种宽度检查八语产品和隐私页，测试键盘、返回与前进、触控模拟、脚本禁用及加载失败时的折叠菜单。八语实录均可播放和跳转，繁体中文封面、截图、比较视频切换和错误提示验证通过。
+
+### 2026-12-01：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 小红书学术论文列表中，FlowBlock 与 HiLaR 使用与 EMNLP 论文相同的会议徽标样式标注 AAAI 2027，并补全 HiLaR 标题前缀。

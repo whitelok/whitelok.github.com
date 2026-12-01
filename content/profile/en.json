@@ -194,11 +194,11 @@
             },
             {
               "id": "item-8",
-              "html": "<a href=\"https://arxiv.org/abs/2607.27760\" target=\"_blank\" rel=\"noopener\">Hierarchical Latent Reasoning for LLM-based Recommendation</a><span class=\"src\">arXiv 2607.27760</span>"
+              "html": "<a href=\"https://arxiv.org/abs/2607.27760\" target=\"_blank\" rel=\"noopener\">HiLaR: Hierarchical Latent Reasoning for LLM-based Recommendation</a><span class=\"badge\">AAAI 2027</span>"
             },
             {
               "id": "item-7",
-              "html": "<a href=\"https://arxiv.org/abs/2607.17652\" target=\"_blank\" rel=\"noopener\">FlowBlock: Wavefront-Parallel Decoding for Self-Correcting Diffusion Language Models</a><span class=\"src\">arXiv 2607.17652</span>"
+              "html": "<a href=\"https://arxiv.org/abs/2607.17652\" target=\"_blank\" rel=\"noopener\">FlowBlock: Wavefront-Parallel Decoding for Self-Correcting Diffusion Language Models</a><span class=\"badge\">AAAI 2027</span>"
             },
             {
               "id": "item-6",
