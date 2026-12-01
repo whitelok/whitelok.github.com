@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-01（FlowBlock 与 HiLaR 的 AAAI 2027 标记）
+> 最后更新：2026-12-01（更新论文会议标记）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -471,3 +471,7 @@ nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact �
 ### 2026-12-01：通过 JSON 生成双语页面
 - 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
 - 小红书学术论文列表中，FlowBlock 与 HiLaR 使用与 EMNLP 论文相同的会议徽标样式标注 AAAI 2027，并补全 HiLaR 标题前缀。
+
+### 2026-12-01：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 按用户要求，Rethinking 论文在中英文首页的徽标简化为 EMNLP 2027。
