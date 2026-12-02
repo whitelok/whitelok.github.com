@@ -306,7 +306,7 @@
           "items": [
             {
               "id": "item-1",
-              "html": "<a href=\"https://github.com/rednote-machine-learning/\" target=\"_blank\" rel=\"noopener\">rednote-machine-learning</a><span class=\"src\">Team GitHub organization</span>"
+              "html": "<a href=\"https://github.com/rednote-machine-learning/RedKnot\" target=\"_blank\" rel=\"noopener\">rednote-machine-learning</a><span class=\"src\">Team GitHub organization</span>"
             },
             {
               "id": "item-2",
