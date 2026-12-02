@@ -306,7 +306,7 @@
           "items": [
             {
               "id": "item-1",
-              "html": "<a href=\"https://github.com/rednote-machine-learning/RedKnot\" target=\"_blank\" rel=\"noopener\">rednote-machine-learning/RedKnot</a><span class=\"src\">团队开源仓库</span>"
+              "html": "<a href=\"https://github.com/rednote-machine-learning/\" target=\"_blank\" rel=\"noopener\">rednote-machine-learning</a><span class=\"src\">Team GitHub organization</span>"
             },
             {
               "id": "item-2",
@@ -319,6 +319,10 @@
             {
               "id": "item-4",
               "html": "<a href=\"https://github.com/sgl-project/sglang/pull/27877\" target=\"_blank\" rel=\"noopener\">sgl-project/sglang</a><span class=\"src\">PR #27877</span> — [dLLM] Reuse block KV/req slots in place across FDFO rounds"
+            },
+            {
+              "id": "pr-megatron-lm-9824",
+              "html": "<a href=\"https://github.com/NVIDIA/Megatron-LM/pull/9824\" target=\"_blank\" rel=\"noopener\">NVIDIA/Megatron-LM</a><span class=\"src\">PR #9824</span> — Preserve student logits for offline distillation"
             }
           ]
         }
