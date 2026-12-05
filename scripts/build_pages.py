@@ -7,27 +7,34 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class DemoVideo(HTMLParser):
+class ProductComparison(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.sources = []
+        self.players = []
+        self.options = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        if tag == 'video' and attributes.get('id') == 'flume-recording':
-            src = attributes.get('src') or ''
-            self.sources.append(src.split('?', 1)[0].split('#', 1)[0].removeprefix('/'))
+        if tag == 'video':
+            self.players.append((attributes.get('id'), attributes.get('src')))
+        if tag == 'a' and attributes.get('aria-controls') == 'restoration-video':
+            self.options.append(attributes.get('href'))
 
 
-def check_product_demo(source, data):
-    expected = f'assets/products/ezvideorepair/usgs-flume/ui-demo-{source.stem}.mp4'
-    video = DemoVideo()
-    video.feed(data.decode('utf-8'))
-    video.close()
-    if video.sources != [expected]:
-        raise ValueError(f'{source}: expected the primary demo video to use {expected}')
-    if not (ROOT / expected).is_file():
-        raise ValueError(f'{source}: missing demo file {expected}')
+def check_product_comparison(source, data):
+    directory = 'assets/products/ezvideorepair/usgs-flume/comparison'
+    original = f'{directory}/original.mp4'
+    expected = [original, f'{directory}/ezvr-flash-v2.mp4', f'{directory}/v1-int8.mp4']
+    comparison = ProductComparison()
+    comparison.feed(data.decode('utf-8'))
+    comparison.close()
+    if comparison.players != [('restoration-video', original)]:
+        raise ValueError(f'{source}: expected the comparison player to start with {original}')
+    if len(comparison.options) != len(expected) or set(comparison.options) != set(expected):
+        raise ValueError(f'{source}: expected exactly the original, V1 and V2 comparison options')
+    for media in expected:
+        if not (ROOT / media).is_file():
+            raise ValueError(f'{source}: missing comparison file {media}')
 
 
 def build(check=False, product_only=False, spanish_only=False):
@@ -41,7 +48,7 @@ def build(check=False, product_only=False, spanish_only=False):
         source = Path(source)
         pages[destination] = (ROOT / source).read_bytes()
         if check and source.parent == Path('src/pages/ezvideorepair/product'):
-            check_product_demo(source, pages[destination])
+            check_product_comparison(source, pages[destination])
 
     if check:
         stale = [name for name, data in pages.items() if not (ROOT / name).is_file() or (ROOT / name).read_bytes() != data]

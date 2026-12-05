@@ -21,7 +21,7 @@
 })();
 
 (() => {
-  const demo = document.getElementById('preview');
+  const demo = document.querySelector('.preview-section');
   if (!demo) return;
 
   const player = demo.querySelector('#restoration-video');
