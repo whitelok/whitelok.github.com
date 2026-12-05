@@ -36,6 +36,20 @@
 .product-page .dark-button { background: #8c73ff; color: #0c0822; }
 .product-page .dark-button:hover { background: #a18cff; }
 
+.product-page .hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 70px);
+  margin: 0 0 clamp(28px, 3.5vw, 48px);
+}
+.product-page .hero-heading .eyebrow { margin-block-end: clamp(12px, 1.4vw, 20px); }
+.product-page .hero-intro { margin-block-start: 0; }
+.product-page .hero-intro > p:first-child { margin-block-end: 18px; }
+@media (max-width: 800px) {
+  .product-page .hero-copy { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
 /* Full-length restoration comparison and separate in-app recording. */
 .demo-comparison, .demo-recording {
   display: grid;
