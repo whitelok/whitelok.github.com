@@ -158,11 +158,11 @@
             },
             {
               "id": "item-3",
-              "html": "<a href=\"https://arxiv.org/abs/2609.33772\" target=\"_blank\" rel=\"noopener\">Skill2Env: Capability-Oriented Environment Synthesis from Skills for General Agents</a><span class=\"src\">arXiv 2609.33772</span>"
+              "html": "<a href=\"https://arxiv.org/abs/2609.33772\" target=\"_blank\" rel=\"noopener\">Skill2Env: Capability-Oriented Environment Synthesis from Skills for General Agents</a><span class=\"badge\">ICLR 2027</span>"
             },
             {
               "id": "item-2",
-              "html": "<a href=\"https://arxiv.org/abs/2609.33665\" target=\"_blank\" rel=\"noopener\">CompoWorld: Compositional Environment Scaling for General Agents</a><span class=\"src\">arXiv 2609.33665</span>"
+              "html": "<a href=\"https://arxiv.org/abs/2609.33665\" target=\"_blank\" rel=\"noopener\">CompoWorld: Compositional Environment Scaling for General Agents</a><span class=\"badge\">ICLR 2027</span>"
             },
             {
               "id": "item-4",
