@@ -9,13 +9,17 @@
 
 产品介绍页提供简体中文（`zh.html`）、繁体中文（`zh-hant.html`）、英文（`en.html`）、西班牙文（`es.html`）、法文（`fr.html`）、阿拉伯文（`ar.html`）、日文（`ja.html`）和德文（`de.html`）。隐私页同样提供八种语言，并分别说明官网版和 Mac App Store 版的数据处理方式。营销页提供简体中文、英文和西班牙文，支持页提供中英文。编辑时同步维护各语言的源码、页面链接和语言切换入口。阿拉伯语产品页使用从右到左的排版，版本号、型号和分辨率使用从左到右的顺序。
 
-默认产品入口始终为简体中文的 `/ezvideorepair.html`，默认隐私页为 `/ezvideorepair-privacy.html`。语言标签分别使用 `zh-Hans` 和 `zh-Hant`，两组页面的 `x-default` 均指向各自的简体中文版。产品目录与营销、支持页中的通用产品入口使用默认地址，无论访客的浏览器语言为何。各产品页的单个原生语言下拉框显示当前语言，用八种语言各自的名称列出公开地址。支持键盘与移动设备选择，无脚本时通过可展开的菜单访问静态链接。隐私页提供各语言的直接链接。用户可以手动切换语言，直接打开带语言后缀的地址可查看指定版本。
+默认产品入口始终为简体中文的 `/ezvideorepair/`，默认隐私页为 `/ezvideorepair/privacy.html`。语言标签分别使用 `zh-Hans` 和 `zh-Hant`，两组页面的 `x-default` 均指向各自的简体中文版。产品目录与营销、支持页中的通用产品入口使用默认地址，无论访客的浏览器语言为何。各产品页的单个原生语言下拉框显示当前语言，用八种语言各自的名称列出公开地址。支持键盘与移动设备选择，无脚本时通过可展开的菜单访问静态链接。隐私页提供各语言的直接链接。用户可以手动切换语言，直接打开带语言后缀的地址可查看指定版本。
 
-发布路径由 `src/routes.json` 定义。根目录 HTML 是发布产物，修改源码后运行 `python3 scripts/build_pages.py`，再运行 `python3 scripts/build_pages.py --check` 核对产物。
+发布路径由 `src/routes.json` 定义。简体中文首页发布为 `ezvideorepair/index.html`，对外链接使用目录网址。其他语言使用语言代码作为文件名，例如 `/ezvideorepair/en.html`。其他页面使用用途和语言后缀，例如 `/ezvideorepair/support_en.html`、`/ezvideorepair/marketing_es.html`。
+
+`src/redirects.json` 保存旧网址与新路径的对应关系。构建时生成根目录跳转页，浏览器通过 JavaScript 保留查询参数和锚点，无脚本时使用即时刷新。新增语言时同步更新各页面的语言链接、规范网址和 `sitemap.xml`，站点地图只列出正式网址。
+
+根目录和 `ezvideorepair/` 中的 HTML 均为发布产物，修改源码后运行 `python3 scripts/build_pages.py`，再运行 `python3 scripts/build_pages.py --check` 核对产物。
 
 原有命令 `python3 scripts/build_ezvideorepair.py` 生成全部 EZVideoRepair 页面，`python3 scripts/build_ezvideorepair_es.py` 生成三个西班牙语页面。它们共享 `scripts/build_pages.py` 的发布逻辑。
 
-图片、视频、CSS、JavaScript 继续放在 `assets/products/ezvideorepair/`。页面中的相对路径以根目录发布位置为基准。
+图片、视频、CSS、JavaScript 继续放在 `assets/products/ezvideorepair/`。页面使用以 `/assets/` 开头的静态资源地址。安装包和更新清单继续使用 `/release/ezvideorepair/`。
 
 早期产品 JSON、占位符模板和英文替换翻译表已由当前完整页面源码取代，可通过 Git 历史查看。
 

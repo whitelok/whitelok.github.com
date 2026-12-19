@@ -4,13 +4,15 @@
 
 ```text
 .
-├── *.html                         # 已有公开页面，文件名就是发布 URL
+├── *.html                         # 个人首页、产品目录及旧网址跳转页
+├── ezvideorepair/                 # EZVideoRepair 各语言页面的发布目录
 ├── favicon.svg / favicon.ico      # 站点图标
 ├── og-cover.png                   # 首页分享图
 ├── robots.txt / sitemap.xml       # 搜索引擎入口
 ├── MEMORY.md                      # 项目约定与操作记录
 ├── src/
 │   ├── routes.json                # 页面源码到公开 HTML 的对应清单
+│   ├── redirects.json             # 旧文件名到站内新网址的对应清单
 │   └── pages/
 │       ├── catalog/               # 产品目录，zh.html / en.html
 │       └── ezvideorepair/
@@ -57,6 +59,6 @@ python3 -m http.server 8000
 
 个人主页由 `maintain.py` 维护，其余页面由 `src/routes.json` 映射。新增页面时向清单添加源码和目标文件的对应关系。
 
-根目录 HTML 和 `assets/` 是网站实际发布文件。`src/`、`content/`、`templates/` 是维护源码，页面中的相对链接需按生成后的根目录位置填写。favicon、分享图片和资源地址沿用现有路径。
+根目录 HTML、`ezvideorepair/` 和 `assets/` 是网站实际发布文件。`src/`、`content/`、`templates/` 是维护源码。EZVideoRepair 的站内地址从站点根路径开始，图标、分享图片、安装包和自动更新地址保持不变。
 
 个人主页细节见 `docs/maintenance.md`，产品站点维护见 `docs/ezvideorepair-product-page.md`。
