@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+  <channel>
+    <title>EZVideoRepair</title>
+    <sparkle:bundleIdentifier>com.whitelok.mac.EZVideoRepairer.direct</sparkle:bundleIdentifier>
+    <item>
+      <title>EZVideoRepair 0.0.10</title>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>0.0.10</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://whitelok.github.io/release/ezvideorepair/EZVideoRepair-0.0.10-AppleSilicon.dmg?rev=0a2697f46c8f" length="89809801" type="application/octet-stream" sparkle:edSignature="/K8SYdDEw4y9s8Q2hsVT4flefPd4Z1LNX2KAjeb1Him6Ee34qYQPY4CUs6HGtdCG4hQcm25ULfmRaFUqj4qYAg=="></enclosure>
+    </item>
+  </channel>
+</rss><!-- sparkle-signatures:
+edSignature: tnsP6vueMPn8mYg5a+UbujL/EGDNoAg9x3ceDls1avNIQG9WuTwltqcVTlrvuW8yJBYY/wGqaZVUPAAz6sIZDg==
+length: 1092
+-->

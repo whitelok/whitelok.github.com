@@ -1,0 +1,65 @@
+.install-link { display:inline-flex; gap:8px; align-items:center; margin-block:14px 6px; color:#cfbdff; font-weight:600; font-size:14px; }
+.install-link::before { content:""; width:20px; height:20px; border-radius:50%; background:center/20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23c6b2ff'/%3E%3Cpath d='M10 7l7 5-7 5z' fill='%23131626'/%3E%3C/svg%3E"); }
+.install-link:hover,.install-demo a:hover { text-decoration:underline; }
+.hero-intro .install-news { margin:0; color:#b9bacf; font-size:13px; line-height:1.6; }
+.install-demo { width:min(626px,94vw); max-height:91dvh; padding:0; border:1px solid #ffffff25; border-radius:22px; color:#fafaff; background:#151723; box-shadow:0 30px 100px #0009; overflow:auto; overscroll-behavior:contain; }
+.install-demo::backdrop { background:#060713cb; backdrop-filter:blur(9px); }
+body:has(.install-demo[open]) { overflow:hidden; }
+.install-demo :is(header,footer,.steps) { display:flex; align-items:center; gap:8px; padding:15px 24px; }
+.install-demo header { font-size:14px; font-weight:600; justify-content:space-between; }
+.install-demo button { color:inherit; background:#ffffff0c; border:1px solid #ffffff21; border-radius:10px; padding:9px 14px; cursor:pointer; font:inherit; font-size:14px; min-height:38px; }
+.install-demo button:hover { background:#ffffff22; }
+.install-demo button:disabled { opacity:.4; cursor:default; }
+.install-demo button:focus-visible { outline:3px solid #b89bff; outline-offset:2px; }
+.install-demo .dismiss { font-size:21px; padding:0; min-height:30px; width:30px; border-radius:50%; }
+.install-demo .forward { background:#6741d2; }
+.install-demo .forward:hover { background:#7350e0; }
+.install-demo .scene { display:grid; place-items:center; min-height:236px; padding:24px 18px; background:radial-gradient(ellipse at top left,#8393ea,transparent 60%),linear-gradient(135deg,#4733ae,#834ab6 55%,#fbab94); }
+.install-demo .window { width:min(100%,420px); background:#fafafffa; border-radius:13px; color:#252336; box-shadow:0 18px 48px #24145363; overflow:hidden; font-size:14px; }
+.install-demo .bar { display:flex; align-items:center; gap:8px; background:#eeeef5; padding:12px 14px; border-bottom:1px solid #25233615; font-weight:600; }
+.install-demo .lights { flex:none; width:10px; height:10px; border-radius:50%; background:#fd655c; box-shadow:16px 0 #feb940,32px 0 #32c946; margin-right:48px; }
+.install-demo .visual { position:relative; min-height:138px; display:grid; align-items:center; padding:16px; }
+.install-demo .copy { grid-template-columns:1fr 1fr; padding:12px 0; text-align:center; font-size:12px; }
+.install-demo .copy::after { position:absolute; left:50%; transform:translate(-50%,-40%); content:"→"; font-size:26px; color:#87899c; }
+.install-demo .symbol { width:68px; height:68px; object-fit:contain; margin:0 auto 7px; display:block; }
+.install-demo .pointer { position:absolute; width:23px; height:29px; filter:drop-shadow(0 2px 3px #1c113744); inset:51% auto auto 30%; z-index:2; }
+.install-demo .drag { position:absolute; width:50%; left:0; top:calc(50% - 46px); animation:ezvr-drag 4.2s ease-in-out both; }
+.install-demo .drag .pointer { left:54%; top:62%; }
+.install-demo .copy .drag + div img { opacity:.33; }
+.install-demo .row { position:relative; display:flex; gap:9px; align-items:center; padding:11px; background:#e8e9f2; border-radius:9px; }
+.install-demo .row .symbol { width:39px; height:39px; margin:0; }
+.install-demo .row svg { flex-shrink:0; }
+.install-demo .select { animation:ezvr-focus 2s .5s both; }
+.install-demo .select .pointer { left:62%; animation:ezvr-tap 2s .5s both; }
+.install-demo .security { gap:9px; font-size:13px; }
+.install-demo .consent { font-weight:600; background:#146cda; color:white; border-radius:7px; padding:7px 11px; position:relative; margin-inline-start:auto; text-align:center; }
+.install-demo .consent .pointer { left:70%; animation:ezvr-tap 2s ease-in-out .4s both; }
+.install-demo .choice { flex-wrap:wrap; }
+.install-demo .steps { padding-block:14px 0; }
+.install-demo .steps i { height:4px; background:#35384b; border-radius:10px; flex:1; }
+.install-demo .steps .seen { background:#b99aff; }
+.install-demo .caption { padding:14px 24px 0; min-height:149px; }
+.install-demo h3 { font-size:21px; line-height:1.3; margin:0 0 7px; }
+.install-demo p { color:#d6d7e3; font-size:15px; line-height:1.55; margin:0; }
+.install-demo .warning { font-size:13px; border-top:1px solid #ffffff20; padding:14px 24px 18px; color:#b8b9ca; }
+.install-demo .warning a { color:#cebbff; }
+.install-demo .toggle { margin-inline-end:auto; }
+.install-demo.paused * { animation-play-state:paused!important; }
+@keyframes ezvr-drag { 0%,16% { transform:translateX(0); } 60%,75% { transform:translateX(100%) scale(.84); opacity:1; } 89%,100% { transform:translateX(100%) scale(.5); opacity:0; } }
+@keyframes ezvr-focus { 0%,20% { background:#e8e9f2; } 50%,100% { background:#d2e4ff; box-shadow:0 0 0 2px #588be5; } }
+@keyframes ezvr-tap { 0% { transform:translate(-70px,35px); } 45%,80%,100% { transform:scale(1); } 57%,71% { transform:scale(.76); } }
+@media (max-width:530px) {
+ .install-demo :is(header,footer,.steps,.caption,.warning) { padding-inline:14px; }
+ .install-demo .caption { min-height:0; }
+ .install-demo .scene { padding:16px 10px; min-height:195px; }
+ .install-demo button { font-size:13px; padding:8px 10px; }
+ .install-demo .visual { padding:10px; }
+ .install-demo .copy { padding-inline:0; font-size:11px; }
+ .install-demo h3 { font-size:19px; }
+ .install-demo footer { flex-wrap:wrap; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .install-demo * { animation:none!important; }
+ .install-demo .drag { display:none; }
+ .install-demo .copy .drag + div img { opacity:1; }
+}
