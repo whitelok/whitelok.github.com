@@ -427,7 +427,26 @@
           "html": "通过 <b>TVM</b> 算子调优与 NVIDIA GPU、华为 NPU 自定义算子开发加速推理；构建小蛮驴自动驾驶物流车 Autopilot <b>边缘推理引擎</b>。"
         }
       ],
-      "groups": []
+      "groups": [
+        {
+          "id": "group-1",
+          "summary_html": "媒体宣传 <span class=\"cnt\">{{count}} 条</span>",
+          "items": [
+            {
+              "id": "press-damo-quarantine-center",
+              "html": "<a href=\"https://www.bilibili.com/video/BV1wE411w7ZB/?spm_id_from=333.337.search-card.all.click\" target=\"_blank\" rel=\"noopener\">【人工智能前沿】阿里达摩院自动驾驶为浙江新冠隔离中心提供服务</a><span class=\"src\">Bilibili</span>"
+            },
+            {
+              "id": "press-sjtu-cainiao",
+              "html": "<a href=\"https://www.sohu.com/a/322925144_633245\" target=\"_blank\" rel=\"noopener\">上海交大招生视频走红，“别人家的菜鸟驿站”成了大学招生利器</a><span class=\"src\">搜狐</span>"
+            },
+            {
+              "id": "press-damo-vlog",
+              "html": "<a href=\"https://www.bilibili.com/video/BV1eJ411972R/?spm_id_from=333.337.search-card.all.click\" target=\"_blank\" rel=\"noopener\">【Vlog】在阿里巴巴达摩院工作是什么样的体验？</a><span class=\"src\">Bilibili</span>"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "experience-4",
