@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-19（更新广州大学奖学金年份）
+> 最后更新：2026-12-20（更正 Rethinking 论文会议年份）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -522,3 +522,6 @@ nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact �
 ### 2026-12-19：通过 JSON 生成双语页面
 - 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
 - 广州大学奖学金年份按上海大学多年度奖学金的格式排版，中文使用全角括号与顿号，英文使用圆括号与逗号。已核对双语截图。
+
+### 2026-12-20：更正 Rethinking 论文会议年份
+- 小红书经历中 Rethinking 的标记改为 EMNLP 2026，保留 ACL Anthology 链接。双语首页生成和检查通过，已用 Chrome 核对两版截图及链接。
