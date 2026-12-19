@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-18（更新 ICLR 2027 论文标记）
+> 最后更新：2026-12-19（更新广州大学奖学金年份）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -495,3 +495,30 @@ nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact �
 ### 2026-12-18：通过 JSON 生成双语页面
 - 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
 - 小红书工作经历中的 Skill2Env 和 CompoWorld 改用 ICLR 2027 会议徽标。双语检查通过，已核对两版截图和 arXiv 链接。
+
+### 2026-12-19：更新上海大学 JSS 论文
+- 中英文首页以论文标题链接至 ScienceDirect，使用 JSS 徽标。已通过双语生成检查，并用 Chrome 对比两版截图及小红书论文链接和徽标的样式。
+
+### 2026-12-19：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 上海大学 psobj 论文改为标题链接及 NSS 徽标，已用 Chrome 验证中英文页面的截图和 Google Scholar 链接参数。
+
+### 2026-12-19：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 上海大学 Novel data integrity verification schemes in cloud storage 改为 Springer 章节链接和 CIS 徽标，已核对两版页面截图和链接。
+
+### 2026-12-19：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 上海大学第四篇论文改用 IEEE Xplore 链接及 ICCSA 2013 徽标。已核对中英文首页的四个标题链接和徽标截图。
+
+### 2026-12-19：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 广州大学 Obfuscating encrypted web traffic with combined objects 改用 Springer 章节链接和 ISPEC 2014 徽标，已核对双语页面截图及链接。
+
+### 2026-12-19：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 中英文首页的广州大学奖学金条目列出 2010、2011、2012、2013 四个年份，双语检查与截图核对通过。
+
+### 2026-12-19：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 广州大学奖学金年份按上海大学多年度奖学金的格式排版，中文使用全角括号与顿号，英文使用圆括号与逗号。已核对双语截图。
