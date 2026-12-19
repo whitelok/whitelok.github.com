@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（新增阿里巴巴媒体宣传）
+> 最后更新：2026-12-20（更新 KubeGPU 论文和小红书媒体来源）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -523,9 +523,17 @@ nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact �
 - 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
 - 广州大学奖学金年份按上海大学多年度奖学金的格式排版，中文使用全角括号与顿号，英文使用圆括号与逗号。已核对双语截图。
 
+### 2026-12-19：通过 JSON 生成双语页面
+- 运行 scripts/maintain.py build，双语结构及 HTML 检查通过，更新 index.html 与 index_zh.html；工作经历 6 项、教育 2 项。具体修改见 content/profile/en.json 和 content/profile/zh.json 的 Git 差异。
+- 腾讯 KubeGPU 论文改用 Springer 文章链接和 TJSC 徽标。双语检查通过，已核对两版截图和小红书论文样式。
+
 ### 2026-12-20：更正 Rethinking 论文会议年份
 - 小红书经历中 Rethinking 的标记改为 EMNLP 2026，保留 ACL Anthology 链接。双语首页生成和检查通过，已用 Chrome 核对两版截图及链接。
 
 ### 2026-12-20：新增阿里巴巴媒体宣传
 - 中英文首页在阿里巴巴经历下按提供顺序新增两条 Bilibili 视频和一篇搜狐报道，保留中文原题与原链接，计数为 3 条。
 - 双语页面生成和检查通过。已在 Chrome 中核对 1280px 和 390px 宽度的两版截图、链接顺序及新标签页设置。
+
+### 2026-12-20：更新 KubeGPU 论文和小红书媒体来源
+- 中英文首页的电力信息通信新技术大会报道来源统一为「微信公众号」，保留原标题和链接。
+- 已重新生成双语首页并通过检查，在 Chrome 中核对了两版媒体来源、KubeGPU 的 TJSC 标记和 Springer 链接。

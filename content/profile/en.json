@@ -264,7 +264,7 @@
             },
             {
               "id": "item-4",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/Ej0bYULumxqFuXKZ42ZAfA?scene=1\" target=\"_blank\" rel=\"noopener\">谢涛出席2026电力信息通信新技术大会，阐释AI时代的智能体基础设施创新与开源生态构建</a><span class=\"src\">微信公众号 · 发改委</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/Ej0bYULumxqFuXKZ42ZAfA?scene=1\" target=\"_blank\" rel=\"noopener\">谢涛出席2026电力信息通信新技术大会，阐释AI时代的智能体基础设施创新与开源生态构建</a><span class=\"src\">微信公众号</span>"
             },
             {
               "id": "item-5",
@@ -366,7 +366,7 @@
           "items": [
             {
               "id": "item-1",
-              "html": "Shen, W., Liu, Z., Tan, Y., <b>Luo, Z.</b> &amp; Lei, Z. (2023). KubeGPU: efficient sharing and isolation mechanisms for GPU resource management in container cloud. <i>The Journal of Supercomputing</i>, 79(1), pp. 591–625.<span class=\"badge\">CCF-C</span>"
+              "html": "<a href=\"https://link.springer.com/article/10.1007/s11227-022-04682-2\" target=\"_blank\" rel=\"noopener\">KubeGPU: efficient sharing and isolation mechanisms for GPU resource management in container cloud</a><span class=\"badge\">TJSC</span>"
             }
           ]
         },
