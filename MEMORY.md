@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（迁移 EZVideoRepair 产品页网址）
+> 最后更新：2026-12-20（发布 EZVideoRepair 新版产品页和分享卡片）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -568,3 +568,20 @@ The right half is a dramatic original ink landscape made of mathematical curves,
 - 将 21 个产品、营销、隐私和支持页面发布到 /ezvideorepair/ 下，默认简体中文，英文为 /ezvideorepair/en.html。构建脚本读取 src/redirects.json，生成兼容旧网址的静态跳转页。下载和应用更新地址不变。
 - 已更新两张产品卡片、语言切换、资源地址、站点地图、规范网址、分享标签和软件结构化数据，补齐辅助页面的摘要。未改个人首页。
 - 本地生成和检查通过。核对 23 个内容页面的 785 处站内引用，并通过 Chrome 验证旧网址跳转、查询参数、锚点、无脚本回退、语言切换、安装引导和视频切换。用户要求推送后检查线上效果。
+
+### 2026-12-20：EZVideoRepair 产品页本地预览
+- 迁移提交 e87d15c 已部署，线上 46 个文件与提交一致。已核对旧网址跳转、目录入口、语言切换、下载、安装演示、视频和更新清单。
+- 八种语言的产品页使用深色雪山首屏，简化顶部导航和文案，保留 Mac 下载、操作录像和原片与两个版本的真实对比。版本与安装、系统要求和隐私说明可展开。雪山仅用作装饰背景。
+- 已在本地 Chrome 验证八种语言的按钮、移动菜单、安装引导、视频播放和对比切换，并检查中英文桌面与手机预览。用户要求先预览，UI 暂未提交或推送。
+
+<details>
+<summary>雪山背景生成提示词（内置 Imagegen）</summary>
+
+A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as full bleed hero wallpaper on a premium Mac video restoration app website. Edge to edge image only, absolutely NO type, lettering, logos, icons, borders, controls or interface. Late blue hour above a large mountain range, photographed on a high end cinema camera. Dreamlike clarity, realistic. The top half is vast very dark almost black, ink navy sky with a few scattered pinpricks of stars, gradually blooming into a rich indigo and gentle lilac twilight glow along the horizon behind the mountain ridges. The UPPER CENTER is absolutely empty dark sky for text later. The breathtaking bottom half: extremely crisp, luminous, intricate, sharp alpine peaks, broad close-up sweeping fluted snow ridges and midnight blue rock shadows, almost abstract folds of silk in snow, cascading layers of distant blue misty crests. A strong single triangular summit on the right at 73% width and 49% height, catching radiant peach-pink last sunlight along its knife-edge, light spilling into long purple and icy blue slopes. Lower jagged peaks on the left with tips lit pale warm amethyst. A delicate wisp of windblown snow trails from the peak. Silhouette in the far foreground falls away to deep blue black at the bottom. Rich, sensuous, tactile, refined cinematic nature photography worthy of a premium high resolution operating system wallpaper. No trees, water, buildings, people, moon, artificial streaks or graphics. Keep mountain tops below the empty top 45 percent.
+
+</details>
+
+### 2026-12-20：发布 EZVideoRepair 新版产品页和分享卡片
+- 用户确认预览设计并授权发布。八种语言共用雪山背景和 product.css，保留版本信息、安装引导、反馈、演示与效果切换。原有产品路径、安装包、应用更新地址和 Google Analytics 参数保持不变。
+- 更新多语言搜索标题、摘要、Open Graph、Twitter Card 及 SoftwareApplication 数据。分享卡片从本地产品页首屏导出，保留应用图标、产品名和各语言主标题，尺寸为 1200 × 630。应用截图另用各语言的实际工作台封面。
+- 已生成并核对 44 个页面，检查 793 处站内引用、语言对应、下载地址和分享图片。Chrome 验证八种语言的窄屏菜单、安装指南、演示播放和原片与两种修复版本的切换。无脚本语言跳转、脚本语法及 Git 空白检查均通过。推送后按用户要求复查正式网址。

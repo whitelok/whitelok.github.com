@@ -25,13 +25,15 @@
 
 ## 各语言的效果对比
 
-八种语言的产品页从首屏按钮跳转到本页的 `#comparison`。该区只有一个播放器，默认播放原片。用户可以在同一时间点切换 1999 年水槽素材的原片、EZVR Flash V1 和 V2 修复结果。发布前应在桌面和窄屏检查本地化按钮、切换及播放，并用 `python3 scripts/build_pages.py --check` 核对三个视频地址。
+八种语言的首屏「观看演示」跳到 `#workspace-demo`，播放对应语言的操作录像。顶部导航和手机菜单中的「效果对比」跳到 `#comparison`。该区只有一个播放器，默认播放原片。用户可以在同一时间点切换 1999 年水槽素材的原片、EZVR Flash V1 和 V2 修复结果。发布前应在桌面和窄屏检查本地化按钮、切换及播放，并用 `python3 scripts/build_pages.py --check` 核对三个视频地址。
 
-各语言操作录像和截图仍存放在 `assets/products/ezvideorepair/usgs-flume/` 中，供营销页、审核和其他现有用途使用。产品页的社交分享卡片使用对比播放器的原片封面和对应语言的替代文字。
+各语言操作录像和截图仍存放在 `assets/products/ezvideorepair/usgs-flume/` 中，供营销页、审核和其他现有用途使用。产品页由 `product.css` 控制布局，使用 `alpine.jpg` 作为装饰背景。它不代表修复效果。分享卡片位于 `assets/products/ezvideorepair/share/alpine-<语言>.jpg`，尺寸为 1200 × 630，使用相同的雪山背景、应用图标、本地化产品名称与主标题。
+
+修改产品页时，保持标题、摘要与 Open Graph、Twitter Card 的相应字段一致。SoftwareApplication 的 `image` 指向该语言的分享图，`screenshot` 指向工作台视频的对应封面，`downloadUrl` 与实际下载按钮一致。
 
 ## 下载区的发布信息
 
-每次更新 EZVideoRepair 产品页时，下载按钮下方都按以下顺序分四行展示：
+每次更新 EZVideoRepair 产品页时，在「版本与安装」折叠区按以下顺序分四行展示：
 
 1. 版本号：只显示面向用户的版本号，例如 0.0.6。
 2. 更新日期：使用该语言自然的日期格式，并同步更新 `<time datetime="YYYY-MM-DD">`。

@@ -257,11 +257,14 @@
     get(".forward").textContent = index === last ? close : next;
     setPlayback(run);
   }
-  trigger.addEventListener("click", event => {
+  function openGuide(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     dialog.showModal();
     show(0, !matchMedia("(prefers-reduced-motion: reduce)").matches);
-  });
+  }
+  trigger.addEventListener("click", openGuide);
+  document.querySelector(".install-again")?.addEventListener("click", openGuide);
   get(".dismiss").onclick = () => dialog.close();
   get(".forward").onclick = () => index === last ? dialog.close() : show(index + 1, false);
   get(".back").onclick = () => show(index - 1, false);

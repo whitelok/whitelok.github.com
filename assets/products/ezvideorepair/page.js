@@ -67,3 +67,35 @@
     player.load();
   });
 })();
+
+// Keep native anchor navigation and video controls available without scripting.
+(() => {
+  const demo = document.querySelector('#workspace-video');
+  const watch = document.querySelector('a[href="#workspace-demo"]');
+  if (watch && demo) {
+    watch.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      demo.play().catch(() => { /* Playback can still be started with the native controls. */ });
+    });
+  }
+})();
+
+(() => {
+  const toggle = document.querySelector('.menu-toggle');
+  if (!toggle) return;
+  toggle.hidden = false;
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  document.addEventListener('click', event => {
+    if (toggle.contains(event.target)) {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    } else {
+      close();
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+})();
