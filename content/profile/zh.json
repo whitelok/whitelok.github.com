@@ -63,7 +63,9 @@
         },
         "sameAs": [
           "https://www.linkedin.com/in/karl-luo-a74a4964",
-          "https://scholar.google.com/citations?user=tKJPx-oAAAAJ"
+          "https://scholar.google.com/citations?user=tKJPx-oAAAAJ",
+          "https://github.com/whitelok",
+          "https://medium.com/@whitelok"
         ]
       }
     ]
@@ -88,8 +90,18 @@
       },
       {
         "id": "link-3",
-        "label": "Team GitHub",
+        "label": "RedNote Machine Learning Team GitHub",
         "url": "https://github.com/rednote-machine-learning"
+      },
+      {
+        "id": "link-4",
+        "label": "Personal GitHub",
+        "url": "https://github.com/whitelok"
+      },
+      {
+        "id": "link-5",
+        "label": "Medium",
+        "url": "https://medium.com/@whitelok"
       }
     ]
   },

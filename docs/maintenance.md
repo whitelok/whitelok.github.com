@@ -32,7 +32,7 @@
 | `structured_data` | 原有 JSON-LD 对象，可维护 Person 等信息 |
 | `nav` | 左上标识、语言切换标签 |
 | `hero.heading_html` / `hero.role_html` | 姓名与头衔，可保留现有加粗/样式标签 |
-| `hero.links` | 三个社交按钮的 `label`、`url`；SVG 图标留在模板中 |
+| `hero.links` | 社交按钮的 `label`、`url`；SVG 图标留在模板中 |
 | `experience_label` / `education_label` | 工作、教育区块标题 |
 | `experience` | 工作经历数组，按显示顺序排列 |
 | `education` | 教育经历数组，按显示顺序排列 |

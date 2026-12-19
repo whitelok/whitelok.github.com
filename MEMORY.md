@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（更新 KubeGPU 论文和小红书媒体来源）
+> 最后更新：2026-12-20（更新个人资料链接、站点图标和分享封面）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -70,7 +70,7 @@ sed -e 's/\.reveal{opacity:0;transform:translateY(26px);/\.reveal{opacity:1;tran
 ### 页面结构（当前）
 ```
 nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact 导航已删除，勿恢复）
-└─ hero：Karl Luo.骆兆楷（h1 超大字+红句点+中文名小字灰色）→ 头衔行 → 3 按钮（LinkedIn/Google Scholar/Team GitHub）
+└─ hero：Karl Luo.骆兆楷（h1 超大字+红句点+中文名小字灰色）→ 头衔行 → 5 按钮（LinkedIn/Google Scholar/RedNote Machine Learning Team GitHub/Personal GitHub/Medium）
 └─ — EXPERIENCE（kicker 大标题）→ timeline（6 段经历，近→远）
 └─ — EDUCATION（kicker 大标题）→ 纵向教育卡片 ×2
 └─ footer（邮箱/LinkedIn/Scholar/GitHub）
@@ -537,3 +537,20 @@ nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact �
 ### 2026-12-20：更新 KubeGPU 论文和小红书媒体来源
 - 中英文首页的电力信息通信新技术大会报道来源统一为「微信公众号」，保留原标题和链接。
 - 已重新生成双语首页并通过检查，在 Chrome 中核对了两版媒体来源、KubeGPU 的 TJSC 标记和 Springer 链接。
+
+### 2026-12-20：更新首页社交按钮
+- 中英文首页顶部团队按钮改名为 RedNote Machine Learning Team GitHub，随后增加 Personal GitHub 和 Medium。个人链接按用户提供的地址指向 https://whitelok.github.io/ 和 https://medium.com/@whitelok，页脚保持原样。
+- 宽屏保留单行相连布局，820px 及以下分三行，团队按钮独占第二行。双语生成与检查通过，Chrome 核对了 320 至 1280px 的 14 种宽度、按钮链接及图标，已查看两版桌面与手机截图。
+
+### 2026-12-20：更新个人资料链接、站点图标和分享封面
+- 两版首页的 Personal GitHub 指向 https://github.com/whitelok，Person.sameAs 新增此地址和 https://medium.com/@whitelok。团队 GitHub 仍独立展示，Person.url 仍指向个人网站。
+- 重绘 favicon.svg，使用墨黑底、米白 KL 字母和朱红日轮，导出含 16、32、48、64、256px 的 favicon.ico。内置 Imagegen 生成的山脊与红日封面另存为 1200×630 的 og-cover.png，保留原有资源路径。
+- 双语页面生成和检查通过，已在 Chrome 中核对两版按钮截图、链接、JSON-LD、分享图片地址及站点图标的多尺寸预览。其余 head 元数据与原版本一致。
+
+<details>
+<summary>分享封面生成提示词（内置 Imagegen）</summary>
+
+Create a finished full-bleed 1.91:1 landscape social sharing cover for a machine learning researcher, 1200×630 composition. A collectible contemporary Swiss and East Asian graphic design print. Warm ivory paper, subtle print grain. Left 51% is quiet, with precise, confident, large near-black Swiss grotesk typography, left aligned 7% from left. The name “Karl Luo” in very large heavy tightly kerned Helvetica Neue Bold followed by a vermilion period, on ONE line at mid-left. Below with ample clear space, two smaller but easily legible clean medium black sans-serif lines reading exactly “Machine Learning Systems” and “& AI Infrastructure”. No other text, no labels, logos, signatures or border.
+The right half is a dramatic original ink landscape made of mathematical curves, a sculptural black mountain range flowing from the lower middle, with many precise black elegantly undulating fine parallel wireframe contour lines like a scientific loss surface and intricate etched ridges, denser near the lower right. The peaks sweep up towards the right edge. A very large perfectly circular flat vivid vermilion red sun rises behind the black ridgeline at upper right, a few extremely tiny ink birds and delicate stippling suggest scale. Atmospheric misty layering. Rich opaque black against crisp fine ivory lines. The mountains extend off the bottom and right edges but never touch the lettering. Quiet asymmetric luxury art direction with strong negative space. Sharp and striking even in thumbnail. Output the artwork edge to edge, no mockup.
+
+</details>
