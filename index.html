@@ -217,16 +217,22 @@ section{padding:76px 0 20px}
 }
 
 /* ---------- timeline ---------- */
-.timeline{position:relative;padding-left:34px}
+.timeline{
+  --axis:9px;--indent:34px;--marker-y:14px;--dot-radius:10px;
+  position:relative;padding-left:var(--indent);
+}
 .timeline::before{
-  content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  content:"";position:absolute;left:calc(var(--axis) - 1px);width:2px;
+  top:calc(var(--marker-y) + var(--dot-radius));bottom:6px;
   background:linear-gradient(var(--red),rgba(255,36,66,.08));
   border-radius:2px;
 }
 .t-item{position:relative;padding-bottom:44px}
 .t-item:last-child{padding-bottom:8px}
 .t-item::before{
-  content:"";position:absolute;left:-32px;top:7px;width:14px;height:14px;border-radius:50%;
+  content:"";position:absolute;left:calc(var(--axis) - var(--indent));top:var(--marker-y);
+  transform:translate(-50%,-50%);box-sizing:border-box;
+  width:calc(2 * var(--dot-radius));height:calc(2 * var(--dot-radius));border-radius:50%;
   background:#fff;border:3px solid var(--red);
   box-shadow:0 0 0 5px rgba(255,36,66,.12);
 }
@@ -297,7 +303,10 @@ footer a:hover{color:var(--red)}
 
 /* ---------- reveal animation ---------- */
 .reveal{opacity:1;transform:none}
-.reveal.in{animation:reveal-in .7s cubic-bezier(.2,.65,.3,1)}
+/* Keep the markers aligned with the line while the entry content moves. */
+@media(prefers-reduced-motion:no-preference){
+  .reveal.in:not(.t-item),.t-item.reveal.in > *{animation:reveal-in .7s cubic-bezier(.2,.65,.3,1)}
+}
 @keyframes reveal-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
   .reveal,.reveal.in{opacity:1;transform:none;animation:none}
