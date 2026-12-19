@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（更新个人资料链接、站点图标和分享封面）
+> 最后更新：2026-12-20（调整团队链接和站点图标）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -70,7 +70,7 @@ sed -e 's/\.reveal{opacity:0;transform:translateY(26px);/\.reveal{opacity:1;tran
 ### 页面结构（当前）
 ```
 nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact 导航已删除，勿恢复）
-└─ hero：Karl Luo.骆兆楷（h1 超大字+红句点+中文名小字灰色）→ 头衔行 → 5 按钮（LinkedIn/Google Scholar/RedNote Machine Learning Team GitHub/Personal GitHub/Medium）
+└─ hero：Karl Luo.骆兆楷（h1 超大字+红句点+中文名小字灰色）→ 头衔行 → 4 按钮（LinkedIn/Google Scholar/Personal GitHub/Medium）
 └─ — EXPERIENCE（kicker 大标题）→ timeline（6 段经历，近→远）
 └─ — EDUCATION（kicker 大标题）→ 纵向教育卡片 ×2
 └─ footer（邮箱/LinkedIn/Scholar/GitHub）
@@ -554,3 +554,8 @@ Create a finished full-bleed 1.91:1 landscape social sharing cover for a machine
 The right half is a dramatic original ink landscape made of mathematical curves, a sculptural black mountain range flowing from the lower middle, with many precise black elegantly undulating fine parallel wireframe contour lines like a scientific loss surface and intricate etched ridges, denser near the lower right. The peaks sweep up towards the right edge. A very large perfectly circular flat vivid vermilion red sun rises behind the black ridgeline at upper right, a few extremely tiny ink birds and delicate stippling suggest scale. Atmospheric misty layering. Rich opaque black against crisp fine ivory lines. The mountains extend off the bottom and right edges but never touch the lettering. Quiet asymmetric luxury art direction with strong negative space. Sharp and striking even in thumbnail. Output the artwork edge to edge, no mockup.
 
 </details>
+
+### 2026-12-20：调整团队链接和站点图标
+- RedNote Machine Learning Team GitHub 仅保留在小红书「开源与社区贡献」中，以普通链接展示。页脚 GitHub 改为个人账号。中英文首页顶部保留四个个人按钮，640px 及以下采用两行两列布局。
+- 站点图标改为暖白底、朱红色 KL 和橙红日轮，已同步 SVG 和五种尺寸的 ICO。分享封面及个人资料结构化数据不变。
+- 双语构建和检查通过。已核对 320 至 1280px 的 12 种宽度、双语桌面和手机截图、链接位置、分享标签及深浅背景中的图标。用户要求合并推送并在部署后复查线上页面。

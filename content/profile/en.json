@@ -90,16 +90,11 @@
       },
       {
         "id": "link-3",
-        "label": "RedNote Machine Learning Team GitHub",
-        "url": "https://github.com/rednote-machine-learning"
-      },
-      {
-        "id": "link-4",
         "label": "Personal GitHub",
         "url": "https://github.com/whitelok"
       },
       {
-        "id": "link-5",
+        "id": "link-4",
         "label": "Medium",
         "url": "https://medium.com/@whitelok"
       }
@@ -126,7 +121,7 @@
       {
         "id": "link-4",
         "label": "GitHub",
-        "url": "https://github.com/rednote-machine-learning"
+        "url": "https://github.com/whitelok"
       }
     ]
   },
@@ -318,7 +313,7 @@
           "items": [
             {
               "id": "item-1",
-              "html": "<a href=\"https://github.com/rednote-machine-learning\" target=\"_blank\" rel=\"noopener\">rednote-machine-learning</a><span class=\"src\">Team GitHub organization</span>"
+              "html": "<a href=\"https://github.com/rednote-machine-learning\" target=\"_blank\" rel=\"noopener\">RedNote Machine Learning Team GitHub</a>"
             },
             {
               "id": "item-2",
