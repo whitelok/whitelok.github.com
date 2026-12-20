@@ -71,7 +71,7 @@
     ]
   },
   "nav": {
-    "logo_html": "<span class=\"mark\">KL</span>骆兆楷",
+    "logo_html": "<img src=\"favicon.svg?v=fcc3d625\" width=\"30\" height=\"30\" alt=\"\">骆兆楷",
     "language_label": "English"
   },
   "hero": {

@@ -71,7 +71,7 @@
     ]
   },
   "nav": {
-    "logo_html": "<span class=\"mark\">KL</span>Karl Luo",
+    "logo_html": "<img src=\"favicon.svg?v=fcc3d625\" width=\"30\" height=\"30\" alt=\"\">Karl Luo",
     "language_label": "中文"
   },
   "hero": {
