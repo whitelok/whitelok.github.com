@@ -1,3 +1,74 @@
-*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#171a21;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;line-height:1.6}a{color:inherit}a:focus-visible{outline:3px solid #ff2442;outline-offset:5px}nav,main,footer{max-width:1080px;margin:auto;padding-left:28px;padding-right:28px}nav{display:flex;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px;gap:20px}nav a{text-decoration:none;font-size:13px;font-weight:600;color:#565d6b}nav a:hover{color:#e01a36}.eyebrow{font:600 12px ui-monospace,monospace;letter-spacing:2px;color:#e01a36;text-transform:uppercase;margin:0 0 16px}header{padding:62px 0 38px}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-2px;line-height:1.12;margin:0 0 20px}header p:last-child{max-width:580px;color:#565d6b;font-size:17px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:72px}.product{display:block;text-decoration:none;border:1px solid rgba(20,24,40,.1);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 8px 28px rgba(20,24,40,.05);transition:transform .2s,box-shadow .2s}.product:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(20,24,40,.1)}.preview{padding:24px 24px 0;background:#e9edf3;aspect-ratio:16/10;overflow:hidden}.preview img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 8px 30px #151b3020}.copy{padding:26px}.identity{display:flex;gap:14px;align-items:center;margin-bottom:16px}.identity img{width:52px;height:52px;border-radius:12px}h2{font-size:22px;letter-spacing:-.5px;margin:0}.platform{font-size:12px;color:#565d6b}.description{color:#565d6b;font-size:14px;margin:0 0 22px}.tags{display:flex;flex-wrap:wrap;gap:7px}.tags span{padding:4px 9px;border:1px solid #e8e9ed;border-radius:6px;font-size:11px;color:#565d6b}.open{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:18px;border-top:1px solid #eee;font-size:13px;font-weight:650;color:#e01a36}.open span:last-child{font-size:20px}.availability{font-size:11px;color:#777e8c;margin:12px 0 0}footer{padding-bottom:32px;font-size:12px;color:#777e8c}@media(max-width:680px){nav,main,footer{padding-left:20px;padding-right:20px}header{padding-top:32px}.grid{grid-template-columns:1fr}header p:last-child{font-size:15px}.preview{padding:20px 20px 0}}@media(prefers-reduced-motion:reduce){.product{transition:none}.product:hover{transform:none}}
-.preview.restoration-frame { padding: 0; aspect-ratio: 4 / 3; }
-.restoration-frame img { border-radius: 0; box-shadow: none; }
+* { box-sizing:border-box }
+body {
+  margin:0; background:#f5f6f8; color:#171a21;
+  font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a { color:inherit; text-decoration:none }
+a:focus-visible { outline:3px solid #6554d5; outline-offset:5px }
+nav,main,footer { max-width:1080px; margin:auto; padding-inline:28px }
+nav { display:flex; justify-content:space-between; align-items:center; padding-block:28px; gap:20px }
+nav a { font-size:13px; font-weight:600; color:#565d6b }
+nav a:hover { color:#e01a36 }
+header { padding:40px 0 36px }
+.eyebrow { font:600 12px ui-monospace,monospace; letter-spacing:2px; color:#e01a36; text-transform:uppercase; margin:0 0 16px }
+h1 { font-size:clamp(36px,6vw,60px); letter-spacing:-.04em; line-height:1.12; margin:0 0 16px }
+header p:last-child { max-width:580px; color:#565d6b; font-size:17px; margin:0 }
+.grid { display:grid; gap:24px; padding-bottom:48px }
+footer { padding-bottom:32px; font-size:12px; color:#6c7382 }
+
+.product {
+  position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center;
+  border-radius:28px; color:#fff; background:#03071a;
+  box-shadow:0 22px 50px -26px #141a484a,0 3px 9px #1013330c;
+}
+.alpine { padding:clamp(44px,5.2vw,64px); min-height:clamp(410px,43vw,472px) }
+.landscape,.alpine::before { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.landscape { z-index:-2; object-fit:cover; object-position:67% center }
+.alpine::before {
+  content:""; z-index:-1;
+  background:linear-gradient(90deg,rgba(2,6,26,.92),rgba(3,8,34,.71) 32%,transparent 70%);
+}
+.platform { display:flex; align-items:center; gap:14px; font-size:14px; font-weight:500; color:#d9ddf8 }
+.platform img { margin-inline-start:-4px; filter:drop-shadow(0 3px 10px #8074ff29) }
+.platform span span { margin-inline:3px }
+.product h2 {
+  width:fit-content; margin:16px 0 12px; font-size:clamp(42px,5.2vw,62px);
+  line-height:1.12; letter-spacing:-.05em; font-weight:690;
+  background:linear-gradient(110deg,#fff 18%,#e2e7ff 62%,#d6c4ff);
+  background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.copy p { margin:0; color:#e6e9fc; font-size:clamp(17px,1.7vw,20px); line-height:1.55; letter-spacing:-.01em }
+.open {
+  margin-top:32px; display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  padding:10px 22px; min-height:48px; border-radius:32px;
+  background:#fff; color:#121424; font-size:15px; font-weight:600; box-shadow:0 4px 22px #01051f38;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .landscape { transition:transform .75s cubic-bezier(.22,.61,.36,1) }
+  .open svg { transition:transform .25s }
+  .product:hover .landscape { transform:scale(1.025) }
+  .product:hover .open svg { transform:translateX(3px) }
+}
+@media (max-width:680px) {
+  nav,main,footer { padding-inline:20px }
+  nav { padding-block:22px }
+  header { padding:22px 0 26px }
+  header p:last-child { font-size:15px }
+  .eyebrow { margin-bottom:12px }
+  h1 { margin-bottom:12px }
+  .grid { padding-bottom:32px }
+  .product { border-radius:22px }
+  .alpine { padding:30px 12px 0; min-height:clamp(460px,119vw,540px); justify-content:center; align-items:flex-start; text-align:center }
+  .landscape { object-position:73% bottom; height:82%; top:auto }
+  .alpine::before { background:linear-gradient(#03071a 18%,rgba(3,7,26,.55) 45%,transparent 67%) }
+  .platform { justify-content:center; gap:9px; font-size:13px }
+  .platform img { width:46px; height:46px; margin:0 }
+  .product h2 { font-size:clamp(30px,9.8vw,50px); margin:12px auto }
+  .copy p { font-size:clamp(14px,3.9vw,17px) }
+  .open { margin-top:20px; min-height:44px; padding:9px 18px; font-size:14px; gap:8px }
+}
+@media (forced-colors:active) {
+  .product h2 { -webkit-text-fill-color:currentColor }
+  .product,.open { border:1px solid }
+}
