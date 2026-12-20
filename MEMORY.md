@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（中英文产品列表的雪山动画和免费离线卖点）
+> 最后更新：2026-12-20（英文首页产品入口更名为 Research To Products）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -70,7 +70,7 @@ sed -e 's/\.reveal{opacity:0;transform:translateY(26px);/\.reveal{opacity:1;tran
 ### 页面结构（当前）
 ```
 nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact 导航已删除，勿恢复）
-└─ hero：Karl Luo.骆兆楷（h1 超大字+红句点+中文名小字灰色）→ 头衔行 → 4 按钮（LinkedIn/Google Scholar/Personal GitHub/Medium）
+└─ hero：Karl Luo.骆兆楷（h1 超大字+红句点+中文名小字灰色）→ 头衔行 → 5 按钮（LinkedIn/Google Scholar/Personal GitHub/Medium/Research To Products）
 └─ — EXPERIENCE（kicker 大标题）→ timeline（6 段经历，近→远）
 └─ — EDUCATION（kicker 大标题）→ 纵向教育卡片 ×2
 └─ footer（邮箱/LinkedIn/Scholar/GitHub）
@@ -613,3 +613,11 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 - 列表卡片在产品名下方展示「永久免费」「离线生成」和对应英文，保留原有平台、隐私说明与各语言产品链接。移动端调整雪山位置，为按钮下方的山峰留出空间。
 - 将详情页的雪山动画和卖点样式提取到 assets/products/ezvideorepair/alpine.js 与 alpine.css，供两个列表和八种语言的产品页共用。减少动态效果或关闭脚本时直接显示清晰原图。
 - 已生成并检查 44 个页面，Chrome 核对两版卡片的 16 种宽度、键盘跳转和静态回退。复查八种语言的产品页动画、语言选择与下载入口，确认详情页仅变更样式和脚本引用。
+
+### 2026-12-20：中英文首页 Medium 后新增产品列表入口
+- 中文首页的「产品列表」指向 products.html，英文首页的「Products」指向 products_en.html。站内链接在当前标签页打开。宽度不超过 640 像素时，第五个按钮横跨两列。
+- 同步更新双语 JSON 和模板并重新生成首页，构建与检查通过。Chrome 核对两版首页各 18 种宽度的布局及截图，验证鼠标、键盘跳转与返回首页的语言一致。
+
+### 2026-12-20：英文首页产品入口更名为 Research To Products
+- Medium 后的英文入口改为「Research To Products」，仍指向 products_en.html。英文按钮组在宽度不超过 720 像素时切换到两列。中文「产品列表」及其布局保持不变。
+- 重新生成双语首页并核对构建，Chrome 检查两版各 20 种屏宽的布局，以及点击、键盘访问和返回首页的跳转。
