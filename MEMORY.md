@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（EZVideoRepair 免费与离线修复的多语言 SEO）
+> 最后更新：2026-12-20（中英文产品列表的雪山动画和免费离线卖点）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -608,3 +608,8 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-20：EZVideoRepair 免费与离线修复的多语言 SEO
 - 更新八种语言的产品页标题、搜索摘要、Open Graph 与 Twitter Card 文案。描述明确说明模型就绪后可以离线使用，无需上传素材。SoftwareApplication 同步描述，新增 isAccessibleForFree 为 true 和 Offer 价格为 0。
 - 重新生成并检查 44 个页面。逐页验证标题、描述、免费标记、规范网址与各语言链接，确认正文、安装包地址和雪山分享封面保持不变。
+
+### 2026-12-20：中英文产品列表的雪山动画和免费离线卖点
+- 列表卡片在产品名下方展示「永久免费」「离线生成」和对应英文，保留原有平台、隐私说明与各语言产品链接。移动端调整雪山位置，为按钮下方的山峰留出空间。
+- 将详情页的雪山动画和卖点样式提取到 assets/products/ezvideorepair/alpine.js 与 alpine.css，供两个列表和八种语言的产品页共用。减少动态效果或关闭脚本时直接显示清晰原图。
+- 已生成并检查 44 个页面，Chrome 核对两版卡片的 16 种宽度、键盘跳转和静态回退。复查八种语言的产品页动画、语言选择与下载入口，确认详情页仅变更样式和脚本引用。

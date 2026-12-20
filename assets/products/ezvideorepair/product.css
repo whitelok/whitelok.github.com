@@ -32,38 +32,7 @@ a { color:inherit; text-decoration:none }
   padding:clamp(102px,12svh,156px) 0 290px; text-align:center;
   background:#010514;
 }
-.mountain { position:absolute; z-index:-3; inset:auto 0 0; width:100%; height:100%; object-fit:cover; object-position:center 52%; pointer-events:none }
 .hero::before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(180deg,#02031030 0%,#02061c26 40%,transparent 64%,#05050724 80%,var(--product-canvas)) }
-/* Keep the low-resolution layer and the light along its edge in sync. */
-canvas.mountain { display:none }
-@media (prefers-reduced-motion:no-preference) {
-  .hero { --reveal:3.2s cubic-bezier(.36,.05,.32,1) .35s both }
-  canvas.mountain {
-    display:block; z-index:-2; image-rendering:pixelated; filter:blur(1.2px) saturate(.74);
-    mask-image:linear-gradient(transparent 24%,#000 46%);
-    animation:sharpen var(--reveal);
-  }
-  .hero:has(> canvas.mountain)::after {
-    content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
-    background:linear-gradient(90deg,transparent calc(100% - 44px),#c7dcff1a calc(100% - 2px),#fffd calc(100% - 1px));
-    mask-image:linear-gradient(transparent 36%,#000 59%,#000 78%,transparent 98%);
-    animation:glint var(--reveal);
-  }
-}
-@keyframes sharpen { from { clip-path:inset(0) } to { clip-path:inset(0 0 0 100%) } }
-@keyframes glint {
-  from { transform:translateX(-100%); opacity:0 }
-  10%,85% { opacity:1 }
-  to { transform:translateX(0); opacity:0 }
-}
-.benefits {
-  --gap:18px; display:flex; justify-content:center; align-items:center; gap:var(--gap);
-  margin:0 0 18px; padding:0; list-style:none; color:#e0deff;
-  font-size:clamp(15px,1.18vw,19px); font-weight:600; line-height:1.3;
-}
-.benefits li { display:flex; align-items:center; gap:8px; text-wrap:balance }
-.benefits li + li { border-inline-start:1px solid #c8caff55; padding-inline-start:var(--gap) }
-.benefits svg { flex:none; width:1.32em; height:1.32em; color:#c3baff; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 .hero h1 { font-size:clamp(54px,6.1vw,94px); font-weight:700; letter-spacing:-.035em; line-height:1.16; color:#fff; padding-block:.05em; background:linear-gradient(115deg,#fff 32%,#dce2ff 62%,#d8c6ff 82%); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent }
 .hero h1:lang(ar) { letter-spacing:normal; line-height:1.5 }
 @media(forced-colors:active) {
@@ -132,8 +101,6 @@ summary { cursor:pointer }
   .mountain { height:min(88%,550px); object-position:70% bottom }
   img.mountain { mask-image:linear-gradient(transparent,#000 18%) }
   .hero::before { background:linear-gradient(#02041a22,#04092244 40%,transparent 65%,var(--product-canvas)) }
-  .benefits { --gap:clamp(8px,3vw,12px); font-size:clamp(13px,4vw,14px); margin-bottom:14px }
-  .benefits li { gap:6px }
   .hero h1 { font-size:clamp(39px,8.2vw,62px) }
   .hero-copy > p { max-width:22em; font-size:17px }
   .actions { margin-top:24px; gap:10px; flex-wrap:wrap }

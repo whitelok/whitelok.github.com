@@ -24,7 +24,8 @@ footer { padding-bottom:32px; font-size:12px; color:#6c7382 }
 }
 .alpine { padding:clamp(44px,5.2vw,64px); min-height:clamp(410px,43vw,472px) }
 .landscape,.alpine::before { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
-.landscape { z-index:-2; object-fit:cover; object-position:67% center }
+.landscape { z-index:-2; overflow:hidden }
+.landscape .mountain { object-position:67% center }
 .alpine::before {
   content:""; z-index:-1;
   background:linear-gradient(90deg,rgba(2,6,26,.92),rgba(3,8,34,.71) 32%,transparent 70%);
@@ -33,14 +34,15 @@ footer { padding-bottom:32px; font-size:12px; color:#6c7382 }
 .platform img { margin-inline-start:-4px; filter:drop-shadow(0 3px 10px #8074ff29) }
 .platform span span { margin-inline:3px }
 .product h2 {
-  width:fit-content; margin:16px 0 12px; font-size:clamp(42px,5.2vw,62px);
+  width:fit-content; margin:12px 0 16px; font-size:clamp(42px,5.2vw,62px);
   line-height:1.12; letter-spacing:-.05em; font-weight:690;
   background:linear-gradient(110deg,#fff 18%,#e2e7ff 62%,#d6c4ff);
   background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
 }
+.copy .benefits { justify-content:flex-start; margin-bottom:16px; color:#f3f1ff }
 .copy p { margin:0; color:#e6e9fc; font-size:clamp(17px,1.7vw,20px); line-height:1.55; letter-spacing:-.01em }
 .open {
-  margin-top:32px; display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  margin-top:24px; display:inline-flex; align-items:center; justify-content:center; gap:12px;
   padding:10px 22px; min-height:48px; border-radius:32px;
   background:#fff; color:#121424; font-size:15px; font-weight:600; box-shadow:0 4px 22px #01051f38;
 }
@@ -59,14 +61,16 @@ footer { padding-bottom:32px; font-size:12px; color:#6c7382 }
   h1 { margin-bottom:12px }
   .grid { padding-bottom:32px }
   .product { border-radius:22px }
-  .alpine { padding:30px 12px 0; min-height:clamp(460px,119vw,540px); justify-content:center; align-items:flex-start; text-align:center }
-  .landscape { object-position:73% bottom; height:82%; top:auto }
-  .alpine::before { background:linear-gradient(#03071a 18%,rgba(3,7,26,.55) 45%,transparent 67%) }
+  .alpine { padding:24px 12px 0; min-height:clamp(460px,119vw,540px); justify-content:center; align-items:flex-start; text-align:center }
+  .landscape { height:76%; top:auto }
+  .landscape .mountain { object-position:73% bottom }
+  .alpine::before { background:linear-gradient(#03071a 24%,rgba(3,7,26,.55) 48%,transparent 67%) }
   .platform { justify-content:center; gap:9px; font-size:13px }
   .platform img { width:46px; height:46px; margin:0 }
-  .product h2 { font-size:clamp(30px,9.8vw,50px); margin:12px auto }
+  .product h2 { font-size:clamp(30px,9.8vw,50px); margin:8px auto 12px }
+  .copy .benefits { justify-content:center; margin-bottom:10px }
   .copy p { font-size:clamp(14px,3.9vw,17px) }
-  .open { margin-top:20px; min-height:44px; padding:9px 18px; font-size:14px; gap:8px }
+  .open { margin-top:16px; min-height:44px; padding:9px 18px; font-size:14px; gap:8px }
 }
 @media (forced-colors:active) {
   .product h2 { -webkit-text-fill-color:currentColor }
