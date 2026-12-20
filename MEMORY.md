@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（EZVideoRepair 雪山动画与首屏卖点）
+> 最后更新：2026-12-20（EZVideoRepair 免费与离线修复的多语言 SEO）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -604,3 +604,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 - 八种语言的产品页在标题上方突出「永久免费」和「离线生成」，保留模型就绪后可以离线修复和导出的说明。下载、演示、各语言链接和产品列表保持原样。
 - 页面从同一张 alpine.jpg 采样一层低分辨率预览，由左向右显示原图。动画仅播放一次，结束后移除预览层。减少动态效果或禁用脚本时直接展示高清图。
 - 已重新生成页面，Chrome 检查八种语言在 320 至 1440 像素宽度下的排版、按钮和图片加载，核对动画结束与静态显示效果。调整了窄屏山峰位置，避免和换行后的按钮重叠。
+
+### 2026-12-20：EZVideoRepair 免费与离线修复的多语言 SEO
+- 更新八种语言的产品页标题、搜索摘要、Open Graph 与 Twitter Card 文案。描述明确说明模型就绪后可以离线使用，无需上传素材。SoftwareApplication 同步描述，新增 isAccessibleForFree 为 true 和 Offer 价格为 0。
+- 重新生成并检查 44 个页面。逐页验证标题、描述、免费标记、规范网址与各语言链接，确认正文、安装包地址和雪山分享封面保持不变。
