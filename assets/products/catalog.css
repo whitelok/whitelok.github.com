@@ -72,6 +72,9 @@ footer { padding-bottom:32px; font-size:12px; color:#6c7382 }
   .copy p { font-size:clamp(14px,3.9vw,17px) }
   .open { margin-top:16px; min-height:44px; padding:9px 18px; font-size:14px; gap:8px }
 }
+@media (max-width:400px) {
+  h1:lang(en) { font-size:clamp(28px,9vw,36px) }
+}
 @media (forced-colors:active) {
   .product h2 { -webkit-text-fill-color:currentColor }
   .product,.open { border:1px solid }

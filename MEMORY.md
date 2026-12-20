@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-20（英文首页产品入口更名为 Research To Products）
+> 最后更新：2026-12-21（中英文产品列表标题与 SEO）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -621,3 +621,8 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-20：英文首页产品入口更名为 Research To Products
 - Medium 后的英文入口改为「Research To Products」，仍指向 products_en.html。英文按钮组在宽度不超过 720 像素时切换到两列。中文「产品列表」及其布局保持不变。
 - 重新生成双语首页并核对构建，Chrome 检查两版各 20 种屏宽的布局，以及点击、键盘访问和返回首页的跳转。
+
+### 2026-12-21：中英文产品列表标题与 SEO
+- 中英文产品列表的主标题与首页入口一致，分别为「产品列表」和「Research To Products」。浏览器标题保留 Karl Luo 署名，中文页的小标题同步使用新的英文名称。
+- 更新双语摘要、Open Graph 和 Twitter Card，沿用各语言的雪山封面。增加 CollectionPage 和 ItemList 结构化数据，将两个网址及语言关联加入 sitemap.xml，默认网址为 products.html。
+- 已重新生成并检查 44 个页面。在 Chrome 核对两种语言的标题、分享标签、站点地图和跳转。英文页在 400 像素及以下调整标题字号，两版在 320 至 1360 像素的 12 种宽度下均完整显示。

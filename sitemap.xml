@@ -12,6 +12,18 @@
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://whitelok.github.io/index_zh.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://whitelok.github.io/" />
   </url>
+  <url>
+    <loc>https://whitelok.github.io/products.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://whitelok.github.io/products.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitelok.github.io/products_en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitelok.github.io/products.html" />
+  </url>
+  <url>
+    <loc>https://whitelok.github.io/products_en.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://whitelok.github.io/products.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://whitelok.github.io/products_en.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://whitelok.github.io/products.html" />
+  </url>
   <url><loc>https://whitelok.github.io/ezvideorepair/</loc></url>
   <url><loc>https://whitelok.github.io/ezvideorepair/zh-hant.html</loc></url>
   <url><loc>https://whitelok.github.io/ezvideorepair/en.html</loc></url>
