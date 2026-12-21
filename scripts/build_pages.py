@@ -19,20 +19,20 @@ class ProductComparison(HTMLParser):
         if tag == 'video' and attributes.get('id') == 'workspace-video':
             self.walkthroughs.append((attributes.get('src'), attributes.get('poster')))
         elif tag == 'video':
-            self.players.append((attributes.get('id'), attributes.get('src')))
+            self.players.append((attributes.get('id'), attributes.get('src'), attributes.get('poster')))
         if tag == 'a' and attributes.get('aria-controls') == 'restoration-video':
             self.options.append(attributes.get('href'))
 
 
 def check_product_comparison(source, data):
-    directory = '/assets/products/ezvideorepair/usgs-flume/comparison'
+    base = '/assets/products/ezvideorepair/monarch'
+    directory = f'{base}/comparison'
     original = f'{directory}/original.mp4'
-    expected = [original, f'{directory}/ezvr-flash-v2.mp4', f'{directory}/v1-int8.mp4']
+    expected = [original, f'{directory}/ezvr-flash-v2.mp4', f'{directory}/ezvr-flash-v1.mp4']
     comparison = ProductComparison()
     comparison.feed(data.decode('utf-8'))
     comparison.close()
     # The localized app walkthrough is independent of the three comparison clips.
-    base = '/assets/products/ezvideorepair/usgs-flume'
     demo = f'{base}/ui-demo-{source.stem}.mp4'
     poster = f'{base}/ui-poster-{source.stem}.jpg'
     if len(comparison.walkthroughs) != 1:
@@ -41,11 +41,12 @@ def check_product_comparison(source, data):
     for value, path in ((video, demo), (image, poster)):
         if not value or value.split('?', 1)[0] != path or not (ROOT / path.lstrip('/')).is_file():
             raise ValueError(f'{source}: expected local asset {path}')
-    if comparison.players != [('restoration-video', original)]:
+    original_poster = f'{directory}/original.jpg'
+    if comparison.players != [('restoration-video', original, original_poster)]:
         raise ValueError(f'{source}: expected the comparison player to start with {original}')
     if len(comparison.options) != len(expected) or set(comparison.options) != set(expected):
         raise ValueError(f'{source}: expected exactly the original, V1 and V2 comparison options')
-    for media in expected:
+    for media in [*expected, original_poster]:
         if not (ROOT / media.lstrip('/')).is_file():
             raise ValueError(f'{source}: missing comparison file {media}')
 

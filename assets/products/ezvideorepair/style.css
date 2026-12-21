@@ -114,7 +114,7 @@
   padding-top: 0;
   border-top: 0;
 }
-#flume-recording { aspect-ratio: 16 / 9; }
+#monarch-recording { aspect-ratio: 16 / 10; }
 .product-page main .section { padding-block: clamp(40px, 6vw, 72px); }
 .product-page #comparison { padding-block: clamp(32px, 4.5vw, 56px) clamp(24px, 3vw, 36px); }
 .product-page .trust { border-block-start: 1px solid var(--divider); }

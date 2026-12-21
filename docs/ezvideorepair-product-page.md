@@ -25,9 +25,13 @@
 
 ## 各语言的效果对比
 
-八种语言的首屏「观看演示」跳到 `#workspace-demo`，播放对应语言的操作录像。顶部导航和手机菜单中的「效果对比」跳到 `#comparison`。该区只有一个播放器，默认播放原片。用户可以在同一时间点切换 1999 年水槽素材的原片、EZVR Flash V1 和 V2 修复结果。发布前应在桌面和窄屏检查本地化按钮、切换及播放，并用 `python3 scripts/build_pages.py --check` 核对三个视频地址。
+八种语言的首屏「观看演示」跳到 `#workspace-demo`，播放对应语言的操作录像。顶部导航和手机菜单中的「效果对比」跳到 `#comparison`。该区只有一个播放器，默认播放原片。用户可以在同一时间点切换 帝王蝶低清测试片、EZVR Flash V1 和 V2 修复结果。发布前应在桌面和窄屏检查本地化按钮、切换及播放，并用 `python3 scripts/build_pages.py --check` 核对三个视频地址。
 
-各语言操作录像和截图仍存放在 `assets/products/ezvideorepair/usgs-flume/` 中，供营销页、审核和其他现有用途使用。产品页由 `product.css` 控制布局，使用 `alpine.jpg` 作为装饰背景。它不代表修复效果。分享卡片位于 `assets/products/ezvideorepair/share/alpine-<语言>.jpg`，尺寸为 1200 × 630，使用相同的雪山背景、应用图标、本地化产品名称与主标题。
+素材取自 Truem 的 [Monarch butterfly 1](https://commons.wikimedia.org/wiki/File:Monarch_butterfly_1.webm)（CC0 1.0）。从高清素材中裁切并缩小至 320 × 180 作为两款模型的共同输入。原片按钮播放这个低清输入。对比视频均为 181 帧、30000/1001 fps，时长约 6.04 秒。核对三条视频的逐帧显示时间，确保切换时保持画面位置。
+
+各语言操作演示和对比视频保存在 `assets/products/ezvideorepair/monarch/`。八语演示使用 0.0.11 的本地化界面和 V2 的实际修复结果，按帧同步左右画面，后期加入指针和对应语言的字幕，略去处理等待和保存对话框。营销页复用这些演示。原有模型管理和设置截图仍沿用原路径。
+
+产品页由 `product.css` 控制布局，使用 `alpine.jpg` 作为装饰背景。它不代表修复效果。分享卡片位于 `assets/products/ezvideorepair/share/alpine-<语言>.jpg`，尺寸为 1200 × 630，使用相同的雪山背景、应用图标、本地化产品名称与主标题。
 
 修改产品页时，保持标题、摘要与 Open Graph、Twitter Card 的相应字段一致。SoftwareApplication 的 `image` 指向该语言的分享图，`screenshot` 指向工作台视频的对应封面，`downloadUrl` 与实际下载按钮一致。
 
