@@ -3,7 +3,8 @@
 /* Keep the low-resolution layer and the light along its edge in sync. */
 canvas.mountain { display:none }
 @media (prefers-reduced-motion:no-preference) {
-  .hero,.landscape { --reveal:3.2s cubic-bezier(.36,.05,.32,1) .35s both }
+  /* Start on the sharp image. Each pass has a 3.2s sweep and a short hold at either end. */
+  .hero,.landscape { --reveal:4s cubic-bezier(.36,.05,.32,1) infinite alternate-reverse both }
   canvas.mountain {
     display:block; z-index:-2; image-rendering:pixelated; filter:blur(1.2px) saturate(.74);
     mask-image:linear-gradient(transparent 24%,#000 46%);
@@ -16,11 +17,14 @@ canvas.mountain { display:none }
     animation:glint var(--reveal);
   }
 }
-@keyframes sharpen { from { clip-path:inset(0) } to { clip-path:inset(0 0 0 100%) } }
+@keyframes sharpen {
+  0%,7.5% { clip-path:inset(0) }
+  87.5%,100% { clip-path:inset(0 0 0 100%) }
+}
 @keyframes glint {
-  from { transform:translateX(-100%); opacity:0 }
-  10%,85% { opacity:1 }
-  to { transform:translateX(0); opacity:0 }
+  0%,7.5% { transform:translateX(-100%); opacity:0 }
+  15%,76% { opacity:1 }
+  87.5%,100% { transform:translateX(0); opacity:0 }
 }
 .benefits {
   --gap:18px; display:flex; justify-content:center; align-items:center; gap:var(--gap);
