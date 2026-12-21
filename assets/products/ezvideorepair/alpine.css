@@ -1,30 +1,34 @@
-/* Shared by the EZVideoRepair product page and catalog card. */
-.mountain { position:absolute; z-index:-3; inset:auto 0 0; width:100%; height:100%; object-fit:cover; object-position:center 52%; pointer-events:none }
-/* Keep the low-resolution layer and the light along its edge in sync. */
-canvas.mountain { display:none }
+/* Extend both images and the sweep past the frame so blur never darkens its sides. */
+.mountain { position:absolute; z-index:-3; inset:auto -16px 0; width:calc(100% + 32px); height:100%; object-fit:cover; object-position:center 52%; pointer-events:none }
+.mountain.sharp { display:none }
 @media (prefers-reduced-motion:no-preference) {
-  /* Start on the sharp image. Each pass has a 3.2s sweep and a short hold at either end. */
-  .hero,.landscape { --reveal:4s cubic-bezier(.36,.05,.32,1) infinite alternate-reverse both }
-  canvas.mountain {
-    display:block; z-index:-2; image-rendering:pixelated; filter:blur(1.2px) saturate(.74);
-    mask-image:linear-gradient(transparent 24%,#000 46%);
-    animation:sharpen var(--reveal);
-  }
-  :is(.hero,.landscape):has(> canvas.mountain)::after {
-    content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  .hero,.landscape { --reveal:8s cubic-bezier(.36,.05,.32,1) infinite both }
+  .mountain:has(+ .sharp) { animation:defocus var(--reveal) }
+  .mountain.sharp { display:block; z-index:-2; animation:sharpen var(--reveal) }
+  :is(.hero,.landscape):has(> .mountain.sharp)::after {
+    content:""; position:absolute; inset:0 -16px; z-index:-2; pointer-events:none;
     background:linear-gradient(90deg,transparent calc(100% - 44px),#c7dcff1a calc(100% - 2px),#fffd calc(100% - 1px));
     mask-image:linear-gradient(transparent 36%,#000 59%,#000 78%,transparent 98%);
     animation:glint var(--reveal);
   }
 }
+/* Avoid doubling the sky gradient over the mobile hero. */
+@media(max-width:790px) {
+  .hero .mountain.sharp { mask-image:linear-gradient(transparent 18%,#000 32%) }
+}
+/* Defocus the whole image in place. Reset it under the fully revealed sharp copy. */
+@keyframes defocus {
+  0%,6%,100% { filter:blur(0); animation-timing-function:ease-in-out }
+  46%,94% { filter:blur(clamp(3.5px,.4vw,7px)) }
+}
 @keyframes sharpen {
-  0%,7.5% { clip-path:inset(0) }
-  87.5%,100% { clip-path:inset(0 0 0 100%) }
+  0%,54% { clip-path:inset(0 100% 0 0) }
+  94%,100% { clip-path:inset(0) }
 }
 @keyframes glint {
-  0%,7.5% { transform:translateX(-100%); opacity:0 }
-  15%,76% { opacity:1 }
-  87.5%,100% { transform:translateX(0); opacity:0 }
+  0%,54% { transform:translateX(-100%); opacity:0 }
+  58%,88% { opacity:1 }
+  94%,100% { transform:translateX(0); opacity:0 }
 }
 .benefits {
   --gap:18px; display:flex; justify-content:center; align-items:center; gap:var(--gap);
