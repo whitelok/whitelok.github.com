@@ -78,7 +78,19 @@ video { display:block; width:100%; height:auto; background:#111116; border:1px s
 .comparison-controls button:hover { background:#ffffff24 }
 .comparison-controls button::before { content:""; margin-left:3px; border:7px solid transparent; border-left:11px solid; border-right:0 }
 .comparison-controls .playing::before { margin:0; width:6px; height:14px; border:solid; border-width:0 4px }
-.comparison-controls input { flex:1; min-width:0; margin:0; height:38px; accent-color:#c3baff; cursor:pointer }
+.comparison-controls input {
+  --buffer-color:#9494a2;
+  --track:linear-gradient(to right,#c3baff var(--played,0%),transparent 0),var(--buffered,none),#35353f;
+  flex:1; min-width:0; margin:0; height:38px; appearance:none; background:transparent; cursor:pointer;
+}
+.comparison-controls input::-webkit-slider-runnable-track { height:6px; border-radius:6px; background:var(--track) }
+.comparison-controls input::-moz-range-track { height:6px; border-radius:6px; background:var(--track) }
+.comparison-controls input::-webkit-slider-thumb {
+  appearance:none; width:14px; height:14px; border-radius:50%; background:#d3cdff; margin-top:-4px;
+}
+.comparison-controls input::-moz-range-thumb { width:14px; height:14px; border:none; border-radius:50%; background:#d3cdff }
+.buffer-status { color:#c9c9d2; font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap }
+.buffer-status bdi { display:inline-block; min-width:4.5ch; text-align:end }
 .demo-error { margin-top:10px; font-size:14px }
 .demo-error,.information a { color:#b9b2ff }
 .information { max-width:920px; padding-block:60px }
@@ -133,7 +145,8 @@ summary { cursor:pointer }
   .comparison-clips,.comparison-controls:not([hidden]) { width:min(100%,clamp(280px,59svh - 178px,420px)); margin-inline:auto }
   .comparison-clips { grid-template-columns:1fr; margin-top:16px }
   .comparison figcaption { top:9px; inset-inline-start:9px; padding:4px 10px; font-size:12px }
-  .comparison-controls:not([hidden]) { margin-top:14px }
+  .comparison-controls:not([hidden]) { margin-top:14px; gap:10px }
+  .buffer-status { font-size:12px }
 }
 @media(max-width:480px) {
   .hero-copy > p { font-size:16px; max-width:19em }

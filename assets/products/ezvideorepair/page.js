@@ -28,15 +28,49 @@
   const videos = [...clips.querySelectorAll('video')];
   const toggle = controls.querySelector('button');
   const timeline = controls.querySelector('input');
+  const bufferStatus = controls.querySelector('.buffer-status bdi');
+  const percent = new Intl.NumberFormat(document.documentElement.lang, {style: 'percent'});
   const available = () => videos.filter(video => !video.error);
   let visible = false;
   let pausedByUser = false;
   let frame;
 
+  function updateBuffer() {
+    const group = available();
+    const duration = group[0]?.duration;
+    if (!Number.isFinite(duration) || duration <= 0) return;
+
+    // Intersect the playable parts of each clip. Seeking can leave gaps.
+    let ranges = [[0, duration]];
+    for (const video of group) {
+      const buffered = video.buffered;
+      const shared = [];
+      for (let i = 0; i < buffered.length; i++) {
+        for (const [start, end] of ranges) {
+          const left = Math.max(start, buffered.start(i));
+          const right = Math.min(end, buffered.end(i));
+          if (right > left) shared.push([left, right]);
+        }
+      }
+      ranges = shared;
+    }
+
+    const total = ranges.reduce((sum, [start, end]) => sum + end - start, 0);
+    const layers = ranges.map(([start, end]) =>
+      `linear-gradient(to right, transparent ${start / duration * 100}%, var(--buffer-color) 0 ${end / duration * 100}%, transparent 0)`);
+    timeline.style.setProperty('--buffered', layers.join(',') || 'none');
+    bufferStatus.textContent = percent.format(Math.floor(total / duration * 100) / 100);
+  }
+
+  function updatePosition() {
+    timeline.style.setProperty('--played', `${timeline.valueAsNumber / timeline.max * 100}%`);
+  }
+
   function track() {
     const [lead, ...others] = available();
     if (!lead || lead.paused) return;
     timeline.value = lead.currentTime;
+    updatePosition();
     // Independent decoders can drift after buffering or looping.
     for (const video of others) {
       if (!lead.seeking && !video.seeking && Math.abs(video.currentTime - lead.currentTime) > 0.06) {
@@ -80,12 +114,17 @@
     error.hidden = !video.error;
     video.addEventListener('error', () => {
       error.hidden = false;
+      updateBuffer();
       updatePlayback();
     });
     video.addEventListener('loadedmetadata', () => {
       timeline.max = video.duration;
       timeline.disabled = false;
+      updateBuffer();
     });
+    for (const event of ['progress', 'seeked', 'canplaythrough', 'suspend']) {
+      video.addEventListener(event, updateBuffer);
+    }
     video.addEventListener('canplay', updatePlayback);
     video.addEventListener('waiting', updatePlayback);
   }
@@ -99,6 +138,7 @@
     }
   });
   timeline.addEventListener('input', () => {
+    updatePosition();
     for (const video of available()) video.currentTime = timeline.valueAsNumber;
   });
 
