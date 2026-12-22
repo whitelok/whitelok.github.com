@@ -42,6 +42,8 @@ def check_product_comparison(source, data):
     for player, clip in zip(comparison.players, clips):
         if not {'controls', 'muted', 'playsinline', 'loop'}.issubset(player):
             raise ValueError(f'{source}: missing comparison playback attributes on {clip}')
+        if player.get('preload') != 'auto':
+            raise ValueError(f'{source}: expected {clip} to preload before scrolling')
         for attr, suffix in [('src', 'mp4'), ('poster', 'jpg')]:
             media = f'{directory}/{clip}.{suffix}'
             if player.get(attr) != media or not (ROOT / media.lstrip('/')).is_file():

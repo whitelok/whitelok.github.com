@@ -117,11 +117,14 @@
       updateBuffer();
       updatePlayback();
     });
-    video.addEventListener('loadedmetadata', () => {
+    // Preloaded clips may have metadata before this deferred script runs.
+    const initTimeline = () => {
       timeline.max = video.duration;
       timeline.disabled = false;
       updateBuffer();
-    });
+    };
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) initTimeline();
+    else video.addEventListener('loadedmetadata', initTimeline);
     for (const event of ['progress', 'seeked', 'canplaythrough', 'suspend']) {
       video.addEventListener(event, updateBuffer);
     }
@@ -142,7 +145,7 @@
     for (const video of available()) video.currentTime = timeline.valueAsNumber;
   });
 
-  // Keep the walkthrough independent and load the comparison only when it comes into view.
+  // The clips can buffer immediately, but only play while the comparison is visible.
   document.addEventListener('visibilitychange', updatePlayback);
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
