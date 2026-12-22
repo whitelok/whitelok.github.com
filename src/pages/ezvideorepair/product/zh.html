@@ -71,7 +71,7 @@
 <link rel="stylesheet" href="/assets/products/ezvideorepair/install.css?v=20261219">
 <script defer src="/assets/products/ezvideorepair/install.js?v=20261220-alpine"></script>
 <link rel="stylesheet" href="/assets/products/ezvideorepair/alpine.css?v=3">
-<link rel="stylesheet" href="/assets/products/ezvideorepair/product.css?v=20261220-shared">
+<link rel="stylesheet" href="/assets/products/ezvideorepair/product.css?v=20261222-comparison">
 </head>
 <body class="product-page">
 <a class="skip" href="#main">跳转到正文 ↓</a>
@@ -129,22 +129,39 @@
 </section>
 <section class="preview-section" id="comparison" aria-labelledby="comparison-title">
   <div class="container comparison">
-    <div class="demo-choices">
-      <h2 id="comparison-title">看清修复前后的差别</h2>
-      <p>切换原片和修复结果，看看同一帧里帝王蝶的翅脉和白斑。</p>
-      <div aria-label="选择视频版本" class="demo-versions" role="group">
-<a aria-controls="restoration-video" aria-current="true" href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">原片</a>
-<a aria-controls="restoration-video" href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4">EZVR Flash V2</a>
-<a aria-controls="restoration-video" href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4">EZVR Flash V1</a>
-</div>
-      <small>6.04 秒 · 由高清原片缩至 320 × 180 · 29.97 帧/秒</small>
+    <h2 id="comparison-title">看清修复前后的差别</h2>
+    <p>对比同一帧里帝王蝶翅膀上的脉络和白斑。</p>
+    <div class="comparison-clips">
+      <figure>
+        <figcaption id="label-original">原片</figcaption>
+        <video id="restoration-video" aria-labelledby="label-original" controls muted playsinline loop preload="none" width="640" height="360"
+          poster="/assets/products/ezvideorepair/monarch/comparison/original.jpg" src="/assets/products/ezvideorepair/monarch/comparison/original.mp4">
+          <a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">直接打开 MP4 文件</a>
+        </video>
+        <p class="demo-error" hidden role="status">此视频暂时无法在页面中播放。 <a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">直接打开 MP4 文件</a></p>
+      </figure>
+      <figure>
+        <figcaption id="label-ezvr-flash-v2">EZVR Flash V2</figcaption>
+        <video aria-labelledby="label-ezvr-flash-v2" controls muted playsinline loop preload="none" width="640" height="360"
+          poster="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.jpg" src="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4">
+          <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4">直接打开 MP4 文件</a>
+        </video>
+        <p class="demo-error" hidden role="status">此视频暂时无法在页面中播放。 <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4">直接打开 MP4 文件</a></p>
+      </figure>
+      <figure>
+        <figcaption id="label-ezvr-flash-v1">EZVR Flash V1</figcaption>
+        <video aria-labelledby="label-ezvr-flash-v1" controls muted playsinline loop preload="none" width="640" height="360"
+          poster="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.jpg" src="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4">
+          <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4">直接打开 MP4 文件</a>
+        </video>
+        <p class="demo-error" hidden role="status">此视频暂时无法在页面中播放。 <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4">直接打开 MP4 文件</a></p>
+      </figure>
     </div>
-    <div class="demo-media">
-<video aria-label="帝王蝶低清测试片与两种模型的修复结果" controls height="360" id="restoration-video" muted playsinline poster="/assets/products/ezvideorepair/monarch/comparison/original.jpg" preload="metadata" src="/assets/products/ezvideorepair/monarch/comparison/original.mp4" width="640">
-<a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">直接打开 MP4 文件</a>
-</video>
-<p class="demo-error" hidden role="status">此视频暂时无法在页面中播放。 <a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">直接打开 MP4 文件</a></p>
-</div>
+    <div class="comparison-controls" hidden>
+      <button type="button" aria-label="同步播放" data-play="同步播放" data-pause="全部暂停"></button>
+      <input aria-label="对比视频进度" type="range" dir="ltr" min="0" step="0.01" value="0">
+    </div>
+    <small>6.04 秒 · 由高清原片缩至 320 × 180 · 29.97 帧/秒</small>
   </div>
 </section>
 <section class="container information">
@@ -178,5 +195,5 @@
   </div>
 </footer>
 <script src="/assets/products/ezvideorepair/alpine.js?v=2" defer></script>
-<script src="/assets/products/ezvideorepair/page.js?v=20261220-shared" defer></script>
+<script src="/assets/products/ezvideorepair/page.js?v=20261222-comparison" defer></script>
 </body></html>

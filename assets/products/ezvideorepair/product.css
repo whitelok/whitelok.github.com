@@ -59,13 +59,27 @@ a { color:inherit; text-decoration:none }
 video { display:block; width:100%; height:auto; background:#111116; border:1px solid #ffffff24; border-radius:clamp(10px,1.6vw,24px) }
 .workspace-demo video { margin:42px auto 0; max-width:1000px; box-shadow:0 8px 80px #6358c220 }
 .preview-section { background:#101014 }
-.comparison { display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:7%; padding-block:clamp(64px,7vw,108px) }
-.demo-media { grid-column:1; grid-row:1 }
-.demo-choices p { margin:22px 0; color:#c9c9d2; text-wrap:pretty; font-size:18px }
-.demo-choices small { display:block; color:#a3a3ae; margin-top:16px }
-.demo-versions { display:inline-flex; padding:4px; background:#232328; border:1px solid var(--line); border-radius:32px; max-width:100% }
-.demo-versions a { display:grid; place-items:center; text-align:center; padding:10px clamp(7px,1vw,18px); border-radius:32px; color:#dedee6; font-size:14px; font-weight:560; line-height:1.25 }
-.demo-versions a[aria-current] { color:#121217; background:#fff }
+.comparison { width:min(1344px,92%); padding-block:clamp(54px,6vw,96px); text-align:center }
+.comparison > p { margin:16px auto 0; color:#c9c9d2; font-size:clamp(16px,1.4vw,19px); text-wrap:balance }
+.comparison > small { display:block; margin-top:14px; color:#a3a3ae; text-wrap:balance }
+.comparison-clips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.5vw,22px); margin-top:36px }
+.comparison figure { position:relative; margin:0 }
+.comparison video { aspect-ratio:16/9; object-fit:cover; border-radius:clamp(12px,1.2vw,20px) }
+.comparison figcaption {
+  position:absolute; top:12px; inset-inline-start:12px; z-index:1; pointer-events:none;
+  padding:5px 12px; border:1px solid #ffffff30; border-radius:20px; color:white; background:#06060bc9;
+  backdrop-filter:blur(12px); font-size:14px; font-weight:600; line-height:1.4;
+}
+.comparison-controls:not([hidden]) { display:flex; align-items:center; gap:16px; width:min(540px,100%); margin:24px auto 0 }
+.comparison-controls button {
+  display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; cursor:pointer;
+  background:#ffffff12; border:1px solid #ffffff2e; border-radius:50%; color:#fff;
+}
+.comparison-controls button:hover { background:#ffffff24 }
+.comparison-controls button::before { content:""; margin-left:3px; border:7px solid transparent; border-left:11px solid; border-right:0 }
+.comparison-controls .playing::before { margin:0; width:6px; height:14px; border:solid; border-width:0 4px }
+.comparison-controls input { flex:1; min-width:0; margin:0; height:38px; accent-color:#c3baff; cursor:pointer }
+.demo-error { margin-top:10px; font-size:14px }
 .demo-error,.information a { color:#b9b2ff }
 .information { max-width:920px; padding-block:60px }
 .information details { border-bottom:1px solid var(--line) }
@@ -83,8 +97,6 @@ summary { cursor:pointer }
 @media(prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
 @media(max-width:940px) {
   .nav,.nav-links { gap:18px }
-  .comparison { grid-template-columns:1fr; gap:32px; max-width:680px; text-align:center }
-  .demo-media { grid-row:auto }
 }
 @media(max-width:790px) {
   .nav { gap:10px; min-height:58px }
@@ -113,8 +125,15 @@ summary { cursor:pointer }
   .workspace-demo video { margin-top:28px }
   .information { padding-block:35px }
   .information summary { font-size:17px }
-  .demo-choices p { font-size:16px }
-  .demo-versions a { font-size:13px }
+}
+@media(max-width:790px) and (orientation:portrait), (max-width:560px) {
+  .comparison { width:min(92%,420px); padding-block:26px 36px }
+  .comparison h2 { font-size:clamp(26px,7.4vw,32px) }
+  .comparison > p { margin-top:8px }
+  .comparison-clips,.comparison-controls:not([hidden]) { width:min(100%,clamp(280px,59svh - 178px,420px)); margin-inline:auto }
+  .comparison-clips { grid-template-columns:1fr; margin-top:16px }
+  .comparison figcaption { top:9px; inset-inline-start:9px; padding:4px 10px; font-size:12px }
+  .comparison-controls:not([hidden]) { margin-top:14px }
 }
 @media(max-width:480px) {
   .hero-copy > p { font-size:16px; max-width:19em }

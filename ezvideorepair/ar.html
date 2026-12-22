@@ -69,7 +69,7 @@
 <link rel="stylesheet" href="/assets/products/ezvideorepair/install.css?v=20261219">
 <script defer src="/assets/products/ezvideorepair/install.js?v=20261220-alpine"></script>
 <link rel="stylesheet" href="/assets/products/ezvideorepair/alpine.css?v=3">
-<link rel="stylesheet" href="/assets/products/ezvideorepair/product.css?v=20261220-shared">
+<link rel="stylesheet" href="/assets/products/ezvideorepair/product.css?v=20261222-comparison">
 </head>
 <body class="product-page">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -134,22 +134,39 @@
 </section>
 <section class="preview-section" id="comparison" aria-labelledby="comparison-title">
   <div class="container comparison">
-    <div class="demo-choices">
-      <h2 id="comparison-title">شاهد الفرق</h2>
-      <p>بدّل بين المقطع الأصلي والنسختين المرمّمتين وقارن عروق أجنحة فراشة الملك وبقعها البيضاء في الإطار نفسه.</p>
-      <div aria-label="اختر نسخة الفيديو" class="demo-versions" role="group">
-<a aria-controls="restoration-video" aria-current="true" href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">الأصل</a>
-<a aria-controls="restoration-video" href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4"><bdi dir="ltr">EZVR Flash V2</bdi></a>
-<a aria-controls="restoration-video" href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4"><bdi dir="ltr">EZVR Flash V1</bdi></a>
-</div>
-      <small>6.04 ثانية · مقطع عالي الدقة صُغّر إلى <bdi dir="ltr">320 × 180</bdi> بكسل · 29.97 إطارًا في الثانية</small>
+    <h2 id="comparison-title">شاهد الفرق</h2>
+    <p>قارن عروق أجنحة فراشة الملك وبقعها البيضاء في الإطار نفسه.</p>
+    <div class="comparison-clips">
+      <figure>
+        <figcaption id="label-original">الأصل</figcaption>
+        <video id="restoration-video" aria-labelledby="label-original" controls muted playsinline loop preload="none" width="640" height="360"
+          poster="/assets/products/ezvideorepair/monarch/comparison/original.jpg" src="/assets/products/ezvideorepair/monarch/comparison/original.mp4">
+          <a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">فتح ملف <bdi dir="ltr">MP4</bdi></a>
+        </video>
+        <p class="demo-error" hidden role="status">تعذّر تشغيل الفيديو هنا. <a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">افتح ملف <bdi dir="ltr">MP4</bdi></a>.</p>
+      </figure>
+      <figure>
+        <figcaption id="label-ezvr-flash-v2"><bdi dir="ltr">EZVR Flash V2</bdi></figcaption>
+        <video aria-labelledby="label-ezvr-flash-v2" controls muted playsinline loop preload="none" width="640" height="360"
+          poster="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.jpg" src="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4">
+          <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4">فتح ملف <bdi dir="ltr">MP4</bdi></a>
+        </video>
+        <p class="demo-error" hidden role="status">تعذّر تشغيل الفيديو هنا. <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v2.mp4">افتح ملف <bdi dir="ltr">MP4</bdi></a>.</p>
+      </figure>
+      <figure>
+        <figcaption id="label-ezvr-flash-v1"><bdi dir="ltr">EZVR Flash V1</bdi></figcaption>
+        <video aria-labelledby="label-ezvr-flash-v1" controls muted playsinline loop preload="none" width="640" height="360"
+          poster="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.jpg" src="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4">
+          <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4">فتح ملف <bdi dir="ltr">MP4</bdi></a>
+        </video>
+        <p class="demo-error" hidden role="status">تعذّر تشغيل الفيديو هنا. <a href="/assets/products/ezvideorepair/monarch/comparison/ezvr-flash-v1.mp4">افتح ملف <bdi dir="ltr">MP4</bdi></a>.</p>
+      </figure>
     </div>
-    <div class="demo-media">
-<video aria-label="مقطع فراشة الملك بدقة منخفضة ونتيجتا الترميم بالنموذجين" controls dir="ltr" height="360" id="restoration-video" muted playsinline poster="/assets/products/ezvideorepair/monarch/comparison/original.jpg" preload="metadata" src="/assets/products/ezvideorepair/monarch/comparison/original.mp4" width="640">
-<a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">فتح ملف <bdi dir="ltr">MP4</bdi></a>
-</video>
-<p class="demo-error" hidden role="status">تعذّر تشغيل الفيديو هنا. <a href="/assets/products/ezvideorepair/monarch/comparison/original.mp4">افتح ملف <bdi dir="ltr">MP4</bdi></a>.</p>
-</div>
+    <div class="comparison-controls" hidden>
+      <button type="button" aria-label="تشغيل الكل" data-play="تشغيل الكل" data-pause="إيقاف الكل مؤقتًا"></button>
+      <input aria-label="موضع تشغيل مقاطع المقارنة" type="range" dir="ltr" min="0" step="0.01" value="0">
+    </div>
+    <small>6.04 ثانية · مقطع عالي الدقة صُغّر إلى <bdi dir="ltr">320 × 180</bdi> بكسل · 29.97 إطارًا في الثانية</small>
   </div>
 </section>
 <section class="container information">
@@ -187,6 +204,6 @@
   </div>
 </footer>
 <script src="/assets/products/ezvideorepair/alpine.js?v=2" defer></script>
-<script src="/assets/products/ezvideorepair/page.js?v=20261220-shared" defer></script>
+<script src="/assets/products/ezvideorepair/page.js?v=20261222-comparison" defer></script>
 </body>
 </html>

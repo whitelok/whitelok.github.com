@@ -11,7 +11,6 @@ class ProductComparison(HTMLParser):
     def __init__(self):
         super().__init__()
         self.players = []
-        self.options = []
         self.walkthroughs = []
 
     def handle_starttag(self, tag, attrs):
@@ -19,16 +18,13 @@ class ProductComparison(HTMLParser):
         if tag == 'video' and attributes.get('id') == 'workspace-video':
             self.walkthroughs.append((attributes.get('src'), attributes.get('poster')))
         elif tag == 'video':
-            self.players.append((attributes.get('id'), attributes.get('src'), attributes.get('poster')))
-        if tag == 'a' and attributes.get('aria-controls') == 'restoration-video':
-            self.options.append(attributes.get('href'))
+            self.players.append(attributes)
 
 
 def check_product_comparison(source, data):
     base = '/assets/products/ezvideorepair/monarch'
     directory = f'{base}/comparison'
-    original = f'{directory}/original.mp4'
-    expected = [original, f'{directory}/ezvr-flash-v2.mp4', f'{directory}/ezvr-flash-v1.mp4']
+    clips = ['original', 'ezvr-flash-v2', 'ezvr-flash-v1']
     comparison = ProductComparison()
     comparison.feed(data.decode('utf-8'))
     comparison.close()
@@ -41,14 +37,15 @@ def check_product_comparison(source, data):
     for value, path in ((video, demo), (image, poster)):
         if not value or value.split('?', 1)[0] != path or not (ROOT / path.lstrip('/')).is_file():
             raise ValueError(f'{source}: expected local asset {path}')
-    original_poster = f'{directory}/original.jpg'
-    if comparison.players != [('restoration-video', original, original_poster)]:
-        raise ValueError(f'{source}: expected the comparison player to start with {original}')
-    if len(comparison.options) != len(expected) or set(comparison.options) != set(expected):
-        raise ValueError(f'{source}: expected exactly the original, V1 and V2 comparison options')
-    for media in [*expected, original_poster]:
-        if not (ROOT / media.lstrip('/')).is_file():
-            raise ValueError(f'{source}: missing comparison file {media}')
+    if len(comparison.players) != len(clips):
+        raise ValueError(f'{source}: expected separate original, V2 and V1 players')
+    for player, clip in zip(comparison.players, clips):
+        if not {'controls', 'muted', 'playsinline', 'loop'}.issubset(player):
+            raise ValueError(f'{source}: missing comparison playback attributes on {clip}')
+        for attr, suffix in [('src', 'mp4'), ('poster', 'jpg')]:
+            media = f'{directory}/{clip}.{suffix}'
+            if player.get(attr) != media or not (ROOT / media.lstrip('/')).is_file():
+                raise ValueError(f'{source}: expected comparison {attr} {media}')
 
 
 def redirect_page(target):

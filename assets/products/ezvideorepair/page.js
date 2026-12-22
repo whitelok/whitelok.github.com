@@ -21,51 +21,94 @@
 })();
 
 (() => {
-  const demo = document.querySelector('.preview-section');
-  if (!demo) return;
+  const clips = document.querySelector('.comparison-clips');
+  const controls = document.querySelector('.comparison-controls');
+  if (!clips || !controls || !('IntersectionObserver' in window)) return;
 
-  const player = demo.querySelector('#restoration-video');
-  const choices = demo.querySelector('.demo-versions');
+  const videos = [...clips.querySelectorAll('video')];
+  const toggle = controls.querySelector('button');
+  const timeline = controls.querySelector('input');
+  const available = () => videos.filter(video => !video.error);
+  let visible = false;
+  let pausedByUser = false;
+  let frame;
 
-  for (const video of demo.querySelectorAll('video')) {
-    const error = video.parentElement.querySelector('.demo-error');
-    const showError = () => {
-      error.querySelector('a').href = video.currentSrc || video.src;
-      error.hidden = false;
-    };
-    video.addEventListener('error', showError);
-    video.addEventListener('loadstart', () => { error.hidden = true; });
-    if (video.error) showError();
+  function track() {
+    const [lead, ...others] = available();
+    if (!lead || lead.paused) return;
+    timeline.value = lead.currentTime;
+    // Independent decoders can drift after buffering or looping.
+    for (const video of others) {
+      if (!lead.seeking && !video.seeking && Math.abs(video.currentTime - lead.currentTime) > 0.06) {
+        video.currentTime = lead.currentTime;
+      }
+    }
+    frame = requestAnimationFrame(track);
   }
 
-  if (!player || !choices) return;
+  function updatePlayback() {
+    const group = available();
+    const ready = group.every(video => video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA);
+    const play = visible && !document.hidden && !pausedByUser && group.length > 0;
+    controls.hidden = !group.length;
+    toggle.classList.toggle('playing', play);
+    toggle.setAttribute('aria-label', play ? toggle.dataset.pause : toggle.dataset.play);
+    cancelAnimationFrame(frame);
+    for (const video of group) {
+      // Start loading via play() even on mobile browsers that ignore preload.
+      // Hold the faster clips until all three have enough data.
+      if (!play || (!ready && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA)) {
+        video.pause();
+        continue;
+      }
+      if (!video.paused) continue;
+      video.play().catch(error => {
+        if (error.name === 'AbortError' || video.error) return;
+        // If autoplay is blocked, one gesture can start the whole group.
+        pausedByUser = true;
+        updatePlayback();
+      });
+    }
+    if (play && ready) frame = requestAnimationFrame(track);
+  }
 
-  let selected = choices.querySelector('[aria-current]');
-  let pending = null;
-  player.addEventListener('loadedmetadata', () => {
-    if (!pending || player.currentSrc !== selected.href) return;
-    const {time, playing} = pending;
-    pending = null;
-    player.currentTime = Math.min(time, player.duration);
-    if (playing) player.play().catch(() => { /* Native controls allow resuming. */ });
+  timeline.disabled = true;
+  for (const video of videos) {
+    video.controls = false;
+    video.muted = true;
+    const error = video.parentElement.querySelector('.demo-error');
+    error.hidden = !video.error;
+    video.addEventListener('error', () => {
+      error.hidden = false;
+      updatePlayback();
+    });
+    video.addEventListener('loadedmetadata', () => {
+      timeline.max = video.duration;
+      timeline.disabled = false;
+    });
+    video.addEventListener('canplay', updatePlayback);
+    video.addEventListener('waiting', updatePlayback);
+  }
+
+  toggle.addEventListener('click', () => {
+    pausedByUser = toggle.classList.contains('playing');
+    updatePlayback();
+    if (pausedByUser) {
+      const [lead, ...others] = available();
+      for (const video of others) video.currentTime = lead.currentTime;
+    }
+  });
+  timeline.addEventListener('input', () => {
+    for (const video of available()) video.currentTime = timeline.valueAsNumber;
   });
 
-  choices.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    if (link === selected && !player.error) return;
-
-    // Keep the requested position through multiple clicks while a source is loading.
-    pending ??= {time: player.currentTime, playing: !player.paused && !player.ended};
-    selected.removeAttribute('aria-current');
-    selected = link;
-    selected.setAttribute('aria-current', 'true');
-    player.pause();
-    player.removeAttribute('poster');
-    player.src = link.href;
-    player.load();
+  // Keep the walkthrough independent and load the comparison only when it comes into view.
+  document.addEventListener('visibilitychange', updatePlayback);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
   });
+  observer.observe(clips);
 })();
 
 // Keep native anchor navigation and video controls available without scripting.
