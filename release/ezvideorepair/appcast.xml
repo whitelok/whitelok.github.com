@@ -5,14 +5,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <title>EZVideoRepair</title>
     <sparkle:bundleIdentifier>com.whitelok.mac.EZVideoRepairer.direct</sparkle:bundleIdentifier>
     <item>
-      <title>EZVideoRepair 0.0.11</title>
-      <sparkle:version>13</sparkle:version>
-      <sparkle:shortVersionString>0.0.11</sparkle:shortVersionString>
+      <title>EZVideoRepair 0.0.12</title>
+      <sparkle:version>14</sparkle:version>
+      <sparkle:shortVersionString>0.0.12</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://whitelok.github.io/release/ezvideorepair/EZVideoRepair-0.0.11-AppleSilicon.dmg?rev=95479d119dcf" length="90017443" type="application/octet-stream" sparkle:edSignature="SmzAV902z53JdsQ6536+a+D+1NHEnYwiL/78HLq4WP8D0/CJ+6qmi4dwB4ChTLnSBt2E47N/03V5ebo7ekpZCA=="></enclosure>
+      <enclosure url="https://whitelok.github.io/release/ezvideorepair/EZVideoRepair-0.0.12-AppleSilicon.dmg?rev=e8e379602bd8" length="89984626" type="application/octet-stream" sparkle:edSignature="QQzbpPzHl8ejwZEuMns4B82Ojo/cXwDYsCKkc3tN+dM+CYU9jTNmB+JUnMen4t3oGMY+CWGRodWO6GUmf2JBAw=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: svSQPX44AumRFsp+r7tDqy42v6b3r4TWfiB4HOKHNiqUB0paK+AV4CcgmjL+rwIesnxaqLsfh3QJmopRkiLdAA==
+edSignature: YqAWIiFWUMuBgIulyij0h1UZsvcTFTfGQ4IftWuM18AnSO8qNIR3oT6U9J5yQAWnOi+XAiStU8KVtyHnda6DBg==
 length: 1092
 -->
