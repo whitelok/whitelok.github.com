@@ -6,6 +6,24 @@
   update();
 })();
 
+// GA4 supplies the visitor's country and region. The browser handles the download.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || typeof window.gtag !== 'function') return;
+  const link = event.target.closest('a[download]');
+  if (!link || link.origin !== location.origin || !link.pathname.startsWith('/release/ezvideorepair/')) return;
+
+  const filename = link.pathname.split('/').pop();
+  const match = /^EZVideoRepair-(\d+(?:\.\d+)+)(?:-[\w.-]+)?\.dmg$/i.exec(filename);
+  if (!match) return;
+
+  window.gtag('event', 'ezvideorepair_dmg_download_click', {
+    dmg_version: match[1],
+    download_time_utc: new Date().toISOString(),
+    file_name: filename,
+    file_extension: 'dmg'
+  });
+}, {passive: true});
+
 (() => {
   const language = document.getElementById('product-language');
   if (!language) return;

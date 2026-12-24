@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-22（压缩 EZVideoRepair 帝王蝶对比视频）
+> 最后更新：2026-12-24（EZVideoRepair 产品页 DMG 下载点击统计）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -658,3 +658,8 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 - 仅替换 assets/products/ezvideorepair/monarch/comparison 下三段 MP4。共 12,539,928 字节降到 4,615,959 字节，减少 63.19%，合计平均码率从 16.61 降至 6.11 Mbps。URL、封面和操作演示保持不变。
 - 原片仅移除编码器信息并重新封装，解码后逐帧数据的 SHA-256 与旧版相同。V1 和 V2 采用 libx264 veryslow，CRF 分别为 21 和 22，保留 faststart、原分辨率、29.97 fps 和全部 181 帧的时间戳。相对 ce7e79c 中对应文件，平均 VMAF 分别为 98.60 和 98.94。后续如需重新压缩，应使用该提交中的源视频以免反复有损编码。
 - 本地 Chrome 核对八种语言在 1440 和 390 像素下的同步播放。模拟 100 毫秒延迟、停留 2 秒后滚动，首轮播放中测得的累计等待在 8 Mbps 下由约 5.43 秒降至 0 秒，在 12 Mbps 下由约 0.90 秒降至 0.04 秒。实际表现取决于网络。同步循环、暂停、拖动进度和恢复播放均通过测试。
+
+### 2026-12-24：EZVideoRepair 产品页 DMG 下载点击统计
+- 八种语言产品页共用 page.js，沿用 G-XBS6JF7VRM。点击站内 EZVideoRepair 安装包下载链接触发 ezvideorepair_dmg_download_click。dmg_version 取自实际 DMG 文件名，download_time_utc 记录点击时的 UTC 时间，另传公开的安装包文件名和扩展名。地区由 GA4 推断，网页不请求定位。统计仅覆盖按钮点击，无法确认传输完成或安装成功。
+- 产品页「隐私与数据」同步说明网页下载统计，应用内统计开关保持原样。按版本查看 GA4 报表需在对应媒体资源中将 dmg_version 注册为事件范围的自定义维度。地区和时间使用 GA4 内置维度。
+- 本地 Chrome 使用实际 Google 标签，在 390 和 1440 像素下核对八种语言的下载及 GA4 请求，确认一次点击仅发出一条对应事件，版本为 0.0.11。另测键盘下载、模拟换版、无关文件、取消点击及统计脚本被拦截。使用本地替身文件并拦截统计请求，未写入正式报表。44 个页面构建及一致性检查、JavaScript 语法和 git diff --check 通过。
