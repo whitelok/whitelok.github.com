@@ -25,11 +25,13 @@
 
 ## 各语言的效果对比
 
-八种语言的首屏「观看演示」跳到 `#workspace-demo`，播放对应语言的操作录像。顶部导航和手机菜单中的「效果对比」跳到 `#comparison`。该区只有一个播放器，默认播放原片。用户可以在同一时间点切换 帝王蝶低清测试片、EZVR Flash V1 和 V2 修复结果。发布前应在桌面和窄屏检查本地化按钮、切换及播放，并用 `python3 scripts/build_pages.py --check` 核对三个视频地址。
+八种语言的「观看演示」链接指向 `#workspace-demo`，播放与当前页面语言匹配的操作视频。「效果对比」指向 `#comparison`，同步播放帝王蝶原片、EZVR Flash V2 和 V1 三路画面，共用进度条。发布前在桌面和窄屏核对演示与三路对比，用 `python3 scripts/build_pages.py --check` 检查链接。
 
-素材取自 Truem 的 [Monarch butterfly 1](https://commons.wikimedia.org/wiki/File:Monarch_butterfly_1.webm)（CC0 1.0）。从高清素材中裁切并缩小至 320 × 180 作为两款模型的共同输入。原片按钮播放这个低清输入。对比视频均为 181 帧、30000/1001 fps，时长约 6.04 秒。核对三条视频的逐帧显示时间，确保切换时保持画面位置。
+素材取自 Truem 的 [Monarch butterfly 1](https://commons.wikimedia.org/wiki/File:Monarch_butterfly_1.webm)（CC0 1.0）。共同输入为 320 × 180 的低清片段。三路对比视频均为 181 帧、30000/1001 fps，时长约 6.04 秒。核对逐帧显示时间，确保三路画面同步。
 
-各语言操作演示和对比视频保存在 `assets/products/ezvideorepair/monarch/`。八语演示使用 0.0.11 的本地化界面和 V2 的实际修复结果，按帧同步左右画面，后期加入指针和对应语言的字幕，略去处理等待和保存对话框。营销页复用这些演示。原有模型管理和设置截图仍沿用原路径。
+操作演示由 0.0.13（构建 15）八种语言的 SwiftUI 工作台离屏录制，片长约 26.69 秒。使用官网版运行库与 V2 本地权重实际生成 60 帧预览和 181 帧成片，按原片时间戳回放。片中展示默认开启的人脸增强开关。帝王蝶画面无人脸，未触发局部增强。指针和字幕为后期制作，省略了确认对话框、等待和保存面板。
+
+更新演示时，同时替换 `assets/products/ezvideorepair/monarch/` 下对应语言的 MP4 与封面，检查视频中显示的版本和界面控件。营销页共用其中三种语言的演示，另有中、英、西、法四语合辑及三语工作台截图。将视频、备用链接、封面、结构化数据和截图 URL 的 `v` 参数同步更新为版本和文件 SHA-256 的前十位。
 
 产品页由 `product.css` 控制布局，使用 `alpine.jpg` 作为装饰背景。它不代表修复效果。分享卡片位于 `assets/products/ezvideorepair/share/alpine-<语言>.jpg`，尺寸为 1200 × 630，使用相同的雪山背景、应用图标、本地化产品名称与主标题。
 
