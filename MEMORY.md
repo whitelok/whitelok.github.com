@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-28（补充 RedKnot 报道的公众号名称）
+> 最后更新：2026-12-28（补齐小红书媒体报道的微信公众号名称）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -671,3 +671,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-28：补充 RedKnot 报道的公众号名称
 - 核对微信原文后，将小红书媒体列表首条 RedKnot 报道的来源改为「微信公众号 · 通明湖中心」。中英文模板仅对这条来源标记启用整体换行。
 - 已运行 scripts/maintain.py check 和 build。Chrome 在 320、375、390 和 1440 像素下验证两版来源标记完整，链接唯一，媒体计数仍为 14，git diff --check 通过。
+
+### 2026-12-28：补齐其余 6 篇微信报道的公众号名称
+- 核对微信原文署名后，同步更新两版首页。SparseGear、RedKnot 长文本推理和 GR-Inference 来自「小红书技术REDtech」，电力信息通信大会报道来自「通明湖中心」，两篇 OneModel 报道分别来自「推广搜老油条」和「机器很不爱学习」。其中前一篇 OneModel 引用的是合集内的小节，保留原有标题。
+- 运行 scripts/maintain.py check 和 build，通过 git diff --check。Chrome 在 320、375、390 和 1440 像素下核实 7 条来源均与链接对应，标记不拆行，截图显示正常。两版各有 14 条媒体报道，标题、链接和顺序不变。
