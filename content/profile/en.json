@@ -276,7 +276,7 @@
             },
             {
               "id": "item-3",
-              "html": "<a href=\"https://www.xiaohongshu.com/explore/6a30f90a000000001003d283\" target=\"_blank\" rel=\"noopener\">How FDFO Schedules dLLM Inference Without Waiting for the Slowest Request</a> <span class=\"src\">小红书</span>"
+              "html": "<a href=\"https://www.xiaohongshu.com/explore/6a30f90a000000001003d283\" target=\"_blank\" rel=\"noopener\">How FDFO Schedules dLLM Inference Without Waiting for the Slowest Request</a> <span class=\"src\">Xiaohongshu</span>"
             },
             {
               "id": "item-4",
@@ -304,15 +304,15 @@
             },
             {
               "id": "press-zhihu-pdl",
-              "html": "<a href=\"https://zhuanlan.zhihu.com/p/1993749188043888423\" target=\"_blank\" rel=\"noopener\">Using Programmatic Dependent Launch (PDL) to Reduce Inference Latency in Search, Ads, and Recommendations</a> <span class=\"src\">知乎</span>"
+              "html": "<a href=\"https://zhuanlan.zhihu.com/p/1993749188043888423\" target=\"_blank\" rel=\"noopener\">Using Programmatic Dependent Launch (PDL) to Reduce Inference Latency in Search, Ads, and Recommendations</a> <span class=\"src\">Zhihu</span>"
             },
             {
               "id": "press-zhihu-cute-dsl",
-              "html": "<a href=\"https://zhuanlan.zhihu.com/p/1958539414352422756\" target=\"_blank\" rel=\"noopener\">Optimizing Dense Kernels with CuTe DSL for Search, Ads, and Recommendations</a> <span class=\"src\">知乎</span>"
+              "html": "<a href=\"https://zhuanlan.zhihu.com/p/1958539414352422756\" target=\"_blank\" rel=\"noopener\">Optimizing Dense Kernels with CuTe DSL for Search, Ads, and Recommendations</a> <span class=\"src\">Zhihu</span>"
             },
             {
               "id": "press-aws-recommendation-harness",
-              "html": "<a href=\"https://aws.amazon.com/cn/blogs/china/practice-recommendation-model-harness-design-implement/\" target=\"_blank\" rel=\"noopener\">Designing a Research Agent Harness for Automated Recommender Model Optimization at Xiaohongshu</a><span class=\"src\">AWS 官方博客</span>"
+              "html": "<a href=\"https://aws.amazon.com/cn/blogs/china/practice-recommendation-model-harness-design-implement/\" target=\"_blank\" rel=\"noopener\">Designing a Research Agent Harness for Automated Recommender Model Optimization at Xiaohongshu</a> <span class=\"src nowrap\">AWS Official Blog</span>"
             }
           ]
         },

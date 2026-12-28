@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-28（英文首页小红书媒体报道标题英译）
+> 最后更新：2026-12-28（英文首页小红书媒体来源英译）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -683,3 +683,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-28：英文首页小红书媒体报道标题英译
 - 按用户要求，将英文首页小红书 Press 列表中的 13 条中文标题译为英文，保留原有 AWS 英文标题、所有来源署名和链接顺序。7 条微信来源沿用「WeChat · 中文公众号名」。中文首页保持不变。
 - 在译文与来源之间留一个空格，允许窄屏在署名前换行。运行 scripts/maintain.py build 和 check，通过 git diff --check。Chrome 在 320、375、390 和 1440 像素宽度下逐条核对两版的 14 个标题、链接及来源，确认公众号署名完整，列表无横向溢出。
+
+### 2026-12-28：英文首页小红书媒体来源英译
+- 按用户要求，仅将英文首页小红书 Press 列表中的 4 处来源改成 Xiaohongshu、Zhihu（2 条）和 AWS Official Blog。AWS 署名可整体换行。7 条微信报道的中文公众号名、全部标题和链接均保持不变。中文首页未改动。
+- 运行 scripts/maintain.py build 和 check，通过 git diff --check。Chrome 在 320、375、390 和 1440 像素宽度下核对双语首页各 14 条媒体报道，4 处新署名和 7 条微信署名均完整显示，无横向溢出。
