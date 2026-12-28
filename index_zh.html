@@ -264,6 +264,7 @@ ul.fold-list{margin:0;padding:2px 14px 11px;gap:4px;list-style:none;display:flex
 ul.fold-list li{position:relative;padding-left:12px;font-size:11px;line-height:1.5;color:var(--text-dim)}
 ul.fold-list li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--red);opacity:.45}
 ul.fold-list li .src{font-family:var(--mono);font-size:9.5px;color:var(--text-faint);margin-left:8px}
+ul.fold-list li .src.nowrap{white-space:nowrap}
 .badge{
   display:inline-block;margin-left:8px;padding:1px 7px;border-radius:9px;vertical-align:1px;
   font-family:var(--mono);font-size:9px;color:var(--red-deep);
@@ -399,7 +400,7 @@ footer a:hover{color:var(--red)}
         <details class="fold" open>
           <summary>媒体宣传 <span class="cnt">14 篇</span></summary>
           <ul class="fold-list">
-            <li><a href="https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw" target="_blank" rel="noopener">位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度</a><span class="src">微信公众号</span></li>
+            <li><a href="https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw" target="_blank" rel="noopener">位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度</a><span class="src nowrap">微信公众号 · 通明湖中心</span></li>
             <li><a href="https://mp.weixin.qq.com/s/7anhf5KS7hhOUk_lQjo4gA" target="_blank" rel="noopener">揭秘小红书自研稀疏训练引擎 SparseGear：面向搜广推模型 Scaling Up 的资源协同与 HBM-Friendly 架构</a><span class="src">微信公众号</span></li>
             <li><a href="https://mp.weixin.qq.com/s/qRrZvL0aZzYI82djFSrLug" target="_blank" rel="noopener">让 KV Cache「按头分家」：小红书 RedKnot 如何重做长文本推理新引擎</a><span class="src">微信公众号</span></li>
             <li><a href="https://cnews.chinadaily.com.cn/a/202607/02/WS6a461038a310d709c2fbb8a8.html" target="_blank" rel="noopener">小红书集团主导开源长文本大模型推理加速引擎 RedKnot</a><span class="src">China Daily</span></li>

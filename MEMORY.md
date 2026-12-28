@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-28（小红书新增 RedKnot 媒体报道）
+> 最后更新：2026-12-28（补充 RedKnot 报道的公众号名称）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -667,3 +667,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-28：新增通明湖中心的 RedKnot 报道
 - 在中英文首页小红书媒体列表首位加入 [位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度](https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw)，沿用原文标题及「微信公众号」来源标记。两版计数从 13 篇增至 14 篇。
 - 更新 content/profile/en.json 和 zh.json 后通过 scripts/maintain.py check 与 build 重新生成两版首页。Chrome 在 1440 和 390 像素下验证链接唯一、计数和截图排版，git diff --check 通过。
+
+### 2026-12-28：补充 RedKnot 报道的公众号名称
+- 核对微信原文后，将小红书媒体列表首条 RedKnot 报道的来源改为「微信公众号 · 通明湖中心」。中英文模板仅对这条来源标记启用整体换行。
+- 已运行 scripts/maintain.py check 和 build。Chrome 在 320、375、390 和 1440 像素下验证两版来源标记完整，链接唯一，媒体计数仍为 14，git diff --check 通过。
