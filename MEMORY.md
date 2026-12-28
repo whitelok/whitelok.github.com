@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-24（EZVideoRepair 产品页 DMG 下载点击统计）
+> 最后更新：2026-12-28（小红书新增 RedKnot 媒体报道）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -663,3 +663,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 - 八种语言产品页共用 page.js，沿用 G-XBS6JF7VRM。点击站内 EZVideoRepair 安装包下载链接触发 ezvideorepair_dmg_download_click。dmg_version 取自实际 DMG 文件名，download_time_utc 记录点击时的 UTC 时间，另传公开的安装包文件名和扩展名。地区由 GA4 推断，网页不请求定位。统计仅覆盖按钮点击，无法确认传输完成或安装成功。
 - 产品页「隐私与数据」同步说明网页下载统计，应用内统计开关保持原样。按版本查看 GA4 报表需在对应媒体资源中将 dmg_version 注册为事件范围的自定义维度。地区和时间使用 GA4 内置维度。
 - 本地 Chrome 使用实际 Google 标签，在 390 和 1440 像素下核对八种语言的下载及 GA4 请求，确认一次点击仅发出一条对应事件，版本为 0.0.11。另测键盘下载、模拟换版、无关文件、取消点击及统计脚本被拦截。使用本地替身文件并拦截统计请求，未写入正式报表。44 个页面构建及一致性检查、JavaScript 语法和 git diff --check 通过。
+
+### 2026-12-28：新增通明湖中心的 RedKnot 报道
+- 在中英文首页小红书媒体列表首位加入 [位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度](https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw)，沿用原文标题及「微信公众号」来源标记。两版计数从 13 篇增至 14 篇。
+- 更新 content/profile/en.json 和 zh.json 后通过 scripts/maintain.py check 与 build 重新生成两版首页。Chrome 在 1440 和 390 像素下验证链接唯一、计数和截图排版，git diff --check 通过。

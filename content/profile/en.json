@@ -259,6 +259,10 @@
           "summary_html": "Press &amp; Media Coverage <span class=\"cnt\">{{count}} articles</span>",
           "items": [
             {
+              "id": "press-redknot-tongminghu",
+              "html": "<a href=\"https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw\" target=\"_blank\" rel=\"noopener\">位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度</a><span class=\"src\">微信公众号</span>"
+            },
+            {
               "id": "press-sparsegear",
               "html": "<a href=\"https://mp.weixin.qq.com/s/7anhf5KS7hhOUk_lQjo4gA\" target=\"_blank\" rel=\"noopener\">揭秘小红书自研稀疏训练引擎 SparseGear：面向搜广推模型 Scaling Up 的资源协同与 HBM-Friendly 架构</a><span class=\"src\">微信公众号</span>"
             },
