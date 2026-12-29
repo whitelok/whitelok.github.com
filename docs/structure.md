@@ -5,6 +5,7 @@
 ```text
 .
 ├── *.html                         # 个人首页、产品目录及旧网址跳转页
+├── games/lantern-quest/index.html  # 《长街夜行》独立网页版，内嵌美术与配乐
 ├── ezvideorepair/                 # EZVideoRepair 各语言页面的发布目录
 ├── favicon.svg / favicon.ico      # 站点图标
 ├── og-cover.png                   # 首页分享图
@@ -58,9 +59,11 @@ python3 -m http.server 8000
 
 ## 发布地址
 
-个人主页由 `maintain.py` 维护，其余页面由 `src/routes.json` 映射。新增页面时向清单添加源码和目标文件的对应关系。
+个人主页由 `maintain.py` 维护，产品目录及产品页由 `src/routes.json` 映射。新增产品页面时向清单添加源码和目标文件的对应关系。
 
-GitHub Pages 通过 Jekyll 发布根目录 HTML、`ezvideorepair/`、`assets/`、`release/`、站点图标、分享图、抓取规则和站点地图。英文首页的站内链接统一指向 `/`，原有 `/index.html` 继续可用。
+独立游戏按项目存放在 `games/` 下。《长街夜行》直接发布单文件成品，入口为 [长街夜行](https://whitelok.github.io/games/lantern-quest/)。发布新版时替换同目录的 `index.html`，无需运行页面生成脚本。
+
+GitHub Pages 通过 Jekyll 发布根目录 HTML、`games/`、`ezvideorepair/`、`assets/`、`release/`、站点图标、分享图、抓取规则和站点地图。英文首页的站内链接统一指向 `/`，原有 `/index.html` 继续可用。
 
 `_config.yml` 的 `exclude` 列表让维护源码、脚本和内部文档仅保留在仓库中。提交前先生成正式页面。本地 `python3 -m http.server` 不读取 Jekyll 配置，仍可访问这些维护文件。
 

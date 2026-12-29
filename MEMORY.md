@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-29（首页 SEO 和 GitHub Pages 发布范围）
+> 最后更新：2026-12-29（首页 SEO 上线验证和《长街夜行》网页版）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -696,3 +696,8 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 - GitHub Pages 使用 Jekyll。新增 _config.yml，在发布时排除维护模板、内容源、脚本及内部文档，保留全部正式页面、旧入口、下载和静态资源。同步更新 docs/structure.md。
 - 按用户要求更新英文摘要以及 Open Graph、Twitter 和 ProfilePage 的描述。双语首页工作与教育栏目改用 h2，复用原 class。中文首页和英文产品目录回到英文首页的链接统一为 /，保留 /index.html。
 - 运行 maintain.py build、check 和 build_pages.py、--check，通过 git diff --check。按排除规则核对 25 个正式页面、21 个兼容页面及站内资源引用。Chrome 使用相同渲染设置，在 1440 和 390 像素宽度下对比双语首页及英文目录与 113df27 的截图，6 组像素一致，语言切换及返回首页跳转正常。
+- 6cd8e96 部署成功。线上核验 25 个正式页面和 21 个兼容页面，检查 /index.html 及 5 个安装包地址，抽查的 15 个维护路径均返回 404。双语首页和英文目录的 6 组线上截图与原版一致。
+
+### 2026-12-29：《长街夜行》网页版
+- 按用户要求，将已有的含配乐单文件游戏原样发布到 games/lantern-quest/index.html，使用 /games/lantern-quest/ 访问。未更改首页入口或游戏逻辑，保留原项目和开发素材。
+- 本地 Chrome 通过键鼠开箱、接任务、暂停、刷新续玩以及模拟触屏横竖屏检查。键盘和触屏操作均能启动内嵌的 60 秒循环配乐。
