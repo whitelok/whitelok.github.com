@@ -1,0 +1,9 @@
+# Publish the generated site without its authoring files.
+exclude:
+  - templates
+  - content
+  - src
+  - scripts
+  - docs
+  - AGENTS.md
+  - MEMORY.md

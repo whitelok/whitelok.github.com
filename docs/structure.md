@@ -9,6 +9,7 @@
 ├── favicon.svg / favicon.ico      # 站点图标
 ├── og-cover.png                   # 首页分享图
 ├── robots.txt / sitemap.xml       # 搜索引擎入口
+├── _config.yml                    # GitHub Pages 的 Jekyll 发布排除规则
 ├── MEMORY.md                      # 项目约定与操作记录
 ├── src/
 │   ├── routes.json                # 页面源码到公开 HTML 的对应清单
@@ -59,6 +60,8 @@ python3 -m http.server 8000
 
 个人主页由 `maintain.py` 维护，其余页面由 `src/routes.json` 映射。新增页面时向清单添加源码和目标文件的对应关系。
 
-根目录 HTML、`ezvideorepair/` 和 `assets/` 是网站实际发布文件。`src/`、`content/`、`templates/` 是维护源码。EZVideoRepair 的站内地址从站点根路径开始，图标、分享图片、安装包和自动更新地址保持不变。
+GitHub Pages 通过 Jekyll 发布根目录 HTML、`ezvideorepair/`、`assets/`、`release/`、站点图标、分享图、抓取规则和站点地图。英文首页的站内链接统一指向 `/`，原有 `/index.html` 继续可用。
+
+`_config.yml` 的 `exclude` 列表让维护源码、脚本和内部文档仅保留在仓库中。提交前先生成正式页面。本地 `python3 -m http.server` 不读取 Jekyll 配置，仍可访问这些维护文件。
 
 个人主页细节见 `docs/maintenance.md`，产品站点维护见 `docs/ezvideorepair-product-page.md`。

@@ -4,11 +4,11 @@
   "title": "Karl Luo — Director of Machine Learning Systems @ RedNote",
   "meta": {
     "viewport": "width=device-width, initial-scale=1.0",
-    "description": "Karl Luo leads machine learning systems at RedNote, building AI infrastructure for 300M+ users. Explore his experience, research, and education.",
+    "description": "Karl Luo leads machine learning systems at Xiaohongshu (RedNote). Explore his work on LLM inference, recommender systems, and open-source AI infrastructure.",
     "og:type": "website",
     "og:url": "https://whitelok.github.io/",
     "og:title": "Karl Luo — Director of Machine Learning Systems @ RedNote",
-    "og:description": "Karl Luo leads machine learning systems at RedNote, building AI infrastructure for 300M+ users. Explore his experience, research, and education.",
+    "og:description": "Karl Luo leads machine learning systems at Xiaohongshu (RedNote). Explore his work on LLM inference, recommender systems, and open-source AI infrastructure.",
     "og:site_name": "Karl Luo · 骆兆楷",
     "og:locale": "en_US",
     "og:locale:alternate": "zh_CN",
@@ -19,7 +19,7 @@
     "og:image:alt": "Karl Luo — Machine Learning Systems & AI Infrastructure",
     "twitter:card": "summary_large_image",
     "twitter:title": "Karl Luo — Director of Machine Learning Systems @ RedNote",
-    "twitter:description": "Karl Luo leads machine learning systems at RedNote, building AI infrastructure for 300M+ users. Explore his experience, research, and education.",
+    "twitter:description": "Karl Luo leads machine learning systems at Xiaohongshu (RedNote). Explore his work on LLM inference, recommender systems, and open-source AI infrastructure.",
     "twitter:image": "https://whitelok.github.io/og-cover.png",
     "twitter:image:alt": "Karl Luo — Machine Learning Systems & AI Infrastructure"
   },
@@ -41,7 +41,7 @@
         "@id": "https://whitelok.github.io/#profile",
         "url": "https://whitelok.github.io/",
         "name": "Karl Luo — Director of Machine Learning Systems @ RedNote",
-        "description": "Karl Luo leads machine learning systems at RedNote, building AI infrastructure for 300M+ users. Explore his experience, research, and education.",
+        "description": "Karl Luo leads machine learning systems at Xiaohongshu (RedNote). Explore his work on LLM inference, recommender systems, and open-source AI infrastructure.",
         "inLanguage": "en",
         "isPartOf": {
           "@id": "https://whitelok.github.io/#website"
