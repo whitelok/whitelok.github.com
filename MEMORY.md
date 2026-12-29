@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-29（中英文首页论文发表信息与链接校正）
+> 最后更新：2026-12-29（确认 psOBJ 会议年份为 NSS 2014）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -714,3 +714,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 - 两版各更新 8 篇。小红书的 PACT、Akashic 统一使用 HTTPS arXiv 摘要链接，PACT 显示 arXiv 编号，RedKnot 题名改用 KV Reuse。腾讯的 KubeGPU 按期刊卷期标注 TJSC 2023。
 - 上海大学的三篇论文分别标注 JSS 2015、ICIS 2014 和 CSA 2013。psOBJ 改为 Springer 章节直链，因年份记录不一，继续只显示 NSS。保留原有 ICLR 2027、AAAI 2027、EMNLP 2026 和 ISPEC 2014 标记。
 - 运行 scripts/maintain.py build、check 和 git diff --check。Chrome 检查两版 23 篇论文的顺序、题名、链接和标记，小红书仍为 17 篇。320、375、390 和 1440 像素宽度下均无横向溢出，已核对两版截图。
+
+### 2026-12-29：确认 psOBJ 会议年份为 NSS 2014
+- [NSS 2014 官方日程第 3 页](https://nsclab.org/nss2014/NSS2014Program.pdf#page=3)在 10 月 16 日 A3 场次列出 psOBJ 及三位作者。[Springer 第 8792 卷](https://link.springer.com/book/10.1007/978-3-319-11698-3)将该文收录于西安 NSS 2014 论文集第 96–109 页。章节页的 NSS 2015 字段与会议原始记录冲突，按会议日程标注。
+- 中英文首页上海大学经历中仅将该论文的 NSS 补为 NSS 2014，标题和 Springer 链接未改。构建、一致性检查和 git diff --check 通过。Chrome 在 320、375、390 和 1440 像素宽度下检查两版 23 篇论文并核对截图，标记正常，无横向溢出。
