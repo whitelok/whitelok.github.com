@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-29（确认 psOBJ 会议年份为 NSS 2014）
+> 最后更新：2026-12-29（同步 psOBJ 论文正式题名）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -718,3 +718,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-29：确认 psOBJ 会议年份为 NSS 2014
 - [NSS 2014 官方日程第 3 页](https://nsclab.org/nss2014/NSS2014Program.pdf#page=3)在 10 月 16 日 A3 场次列出 psOBJ 及三位作者。[Springer 第 8792 卷](https://link.springer.com/book/10.1007/978-3-319-11698-3)将该文收录于西安 NSS 2014 论文集第 96–109 页。章节页的 NSS 2015 字段与会议原始记录冲突，按会议日程标注。
 - 中英文首页上海大学经历中仅将该论文的 NSS 补为 NSS 2014，标题和 Springer 链接未改。构建、一致性检查和 git diff --check 通过。Chrome 在 320、375、390 和 1440 像素宽度下检查两版 23 篇论文并核对截图，标记正常，无横向溢出。
+
+### 2026-12-29：同步 psOBJ 论文正式题名
+- 将中英文首页上海大学经历中的论文标题统一为 [psOBJ: Defending against Traffic Analysis with pseudo-Objects](https://link.springer.com/chapter/10.1007/978-3-319-11698-3_8)，仅调整大小写，保留 NSS 2014 标记和 Springer 原链接。
+- 构建、一致性检查及 git diff --check 通过。Chrome 已核对两版题名和截图，320、375、390、1440 像素宽度均无横向溢出。
