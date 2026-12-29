@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-29（《长街夜行》十六关版）
+> 最后更新：2026-12-29（小红书新增 TreeStack 论文）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -705,3 +705,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-29：《长街夜行》十六关版
 - 将原版更新为含《归潮》《画外春》《失声夜》的 16 关单文件成品，保留 /games/lantern-quest/ 入口和原有存档。发布文件与来源会话最新的 HTML、十六关 ZIP 内的 HTML 逐字节一致。开局按 N、H、Y 分别直达第 4、8、13 关。
 - 在临时目录运行原项目的 journey、legacy、touch-ink 和 smoke 测试，验证 16 关通关、旧存档、四个独立存档位、第 8 至 16 关模拟触屏操作、开箱、暂停和刷新续玩。未修改首页。
+
+### 2026-12-29：小红书新增 TreeStack 论文
+- 核对 arXiv 摘要页的标题、作者和首次提交日期（2026-12-28）。在中英文首页小红书论文列表首位加入 TreeStack，链接为 https://arxiv.org/abs/2612.44947，标注 arXiv 2612.44947。两版论文数由 16 增至 17，原有条目顺序不变。
+- 运行 scripts/maintain.py build 和 check，通过 git diff --check。Chrome 在 320、375、390 和 1440 像素宽度下检查两版的标题、署名、链接、顺序与计数，新增条目无横向溢出。

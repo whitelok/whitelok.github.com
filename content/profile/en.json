@@ -161,6 +161,10 @@
           "summary_html": "Academic Publications <span class=\"cnt\">{{count}} papers · <a href=\"https://scholar.google.com/citations?hl=en&user=tKJPx-oAAAAJ\" target=\"_blank\" rel=\"noopener\">Google Scholar ↗</a></span>",
           "items": [
             {
+              "id": "paper-treestack",
+              "html": "<a href=\"https://arxiv.org/abs/2612.44947\" target=\"_blank\" rel=\"noopener\">TreeStack: Bounded-State Tree Verification for Language Models with Recurrent Layers</a><span class=\"src\">arXiv 2612.44947</span>"
+            },
+            {
               "id": "paper-navalia",
               "html": "<a href=\"https://arxiv.org/abs/2610.26887\" target=\"_blank\" rel=\"noopener\">Navalia: Advancing Cowork Agents through Verifiable Task Synthesis and Long-Horizon Post-Training</a><span class=\"src\">arXiv 2610.26887</span>"
             },
