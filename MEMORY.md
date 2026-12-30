@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-31（小红书新增微信报道与 DailyPapers 报道）
+> 最后更新：2026-12-31（补齐小红书与 AWS 合作报道的中英文标题）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -746,3 +746,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-31：DailyPapers 保留英文原题，小红书新增微信报道
 - 将中文首页的 DailyPapers 标题改回英文原题。两版均在该条之前添加[微信报道](https://mp.weixin.qq.com/s/NXGHIVOWM5oyacGdGCTLsQ)，媒体计数增至 16 篇。微信要求验证，尚未核实原题和公众号名，暂用「阅读小红书相关报道」及对应英文链接文字。
 - 运行 scripts/maintain.py build、check 和 git diff --check。离线 Chrome 验证两版链接唯一、来源及计数正确，320、375、390、1440 像素宽度下均无横向溢出，并核对桌面和手机截图。
+
+### 2026-12-31：补齐小红书与 AWS 合作报道的中英文标题
+- 将小红书媒体列表首篇微信报道的临时文字替换为用户提供的「小红书携手亚马逊云科技，让推荐模型自我迭代」，英文译为「Xiaohongshu Partners with AWS to Build Self-Improving Recommendation Models」。公众号名称仍未确认，保留「微信公众号」和「WeChat」来源标记。
+- 运行 scripts/maintain.py build、check 和 git diff --check。离线 Chrome 在 320、375、390、1440 像素宽度下检查两版标题和链接，并核对桌面、手机截图。两版均为 16 篇，顺序不变。
