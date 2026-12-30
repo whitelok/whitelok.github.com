@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-30（《长街夜行·回灯录》游戏页 SEO）
+> 最后更新：2026-12-30（小红书新增 REDKNOT-MLA 跨前缀复用论文）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -726,3 +726,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-30：《长街夜行·回灯录》游戏页 SEO
 - 为 games/lantern-quest/index.html 增加标题、摘要、规范链接、屏幕阅读器可读的 H1、Open Graph、Twitter 大图卡片和 VideoGame JSON-LD。使用游戏原画 og-cover.png，规范网址加入根目录 sitemap.xml。仅有简体中文版，未添加其他语言链接。下次替换单文件发行版时需保留这些网站改动。
 - 保留关卡名和游戏全名，开放双指缩放，按住摇杆或攻击键时避免误缩放。已用本地 Chrome 验证标题、分享图、结构化数据、柳湾村和水镜街，并模拟手机横竖屏双指操作。游戏内嵌资源未改动。
+
+### 2026-12-30：小红书新增 REDKNOT-MLA 跨前缀复用论文
+- 核对 arXiv 正式题名、作者和首发日期（2026-12-29）。在中英文首页小红书论文列表首位添加 [REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash](https://arxiv.org/abs/2612.46785)，标注 arXiv 2612.46785。保留原有 RedKnot-MLA（2609.07008），小红书论文增至 18 篇，每版合计 24 篇。
+- 运行 scripts/maintain.py build、check 和 git diff --check。用 Chrome 在 320、375、390、1440 像素宽度下核对两版显示和截图，原有条目的标题、链接、顺序与标记未变。
