@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-30（小红书新增 REDKNOT-MLA 跨前缀复用论文）
+> 最后更新：2026-12-30（上海大学补充 CIT 2014 论文）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -730,3 +730,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-30：小红书新增 REDKNOT-MLA 跨前缀复用论文
 - 核对 arXiv 正式题名、作者和首发日期（2026-12-29）。在中英文首页小红书论文列表首位添加 [REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash](https://arxiv.org/abs/2612.46785)，标注 arXiv 2612.46785。保留原有 RedKnot-MLA（2609.07008），小红书论文增至 18 篇，每版合计 24 篇。
 - 运行 scripts/maintain.py build、check 和 git diff --check。用 Chrome 在 320、375、390、1440 像素宽度下核对两版显示和截图，原有条目的标题、链接、顺序与标记未变。
+
+### 2026-12-30：上海大学补充 CIT 2014 论文
+- 中英文首页在 JSS 2015 之后补入 [MIC-GPU-CPU 心电仿真论文](https://ieeexplore.ieee.org/document/6984716/)，使用 IEEE 正式题名和 CIT 2014 标记。上海大学论文增至 5 篇，两版各有 25 篇。未核实该文的 SCI、EI 检索情况，原分项统计保持不变。
+- 运行 scripts/maintain.py build、check 和 git diff --check。Chrome 核对两版在 320、375、390、1440 像素宽度下的排版及截图，原有 24 篇的题名、链接、顺序和标记均未变。
