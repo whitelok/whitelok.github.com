@@ -267,6 +267,14 @@
           "summary_html": "Press &amp; Media Coverage <span class=\"cnt\">{{count}} articles</span>",
           "items": [
             {
+              "id": "press-wechat-nxghivow",
+              "html": "<a href=\"https://mp.weixin.qq.com/s/NXGHIVOWM5oyacGdGCTLsQ\" target=\"_blank\" rel=\"noopener\">Read coverage of Xiaohongshu</a> <span class=\"src nowrap\">WeChat</span>"
+            },
+            {
+              "id": "press-dailypapers-redknot-mla",
+              "html": "<a href=\"https://dailypapers.io/blogs/three-infrastructure-plays-that-make-ai-faster-reuse-routing-and-4-bit-attention\" target=\"_blank\" rel=\"noopener\">Three Infrastructure Plays That Make AI Faster: Reuse, Routing, and 4-Bit Attention</a> <span class=\"src\">DailyPapers</span>"
+            },
+            {
               "id": "press-redknot-tongminghu",
               "html": "<a href=\"https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw\" target=\"_blank\" rel=\"noopener\">RedKnot Boosts Concurrency for RAG and AI Agents with Position-Independent Caching</a> <span class=\"src nowrap\">WeChat · 通明湖中心</span>"
             },

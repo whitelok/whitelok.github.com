@@ -267,6 +267,14 @@
           "summary_html": "媒体宣传 <span class=\"cnt\">{{count}} 篇</span>",
           "items": [
             {
+              "id": "press-wechat-nxghivow",
+              "html": "<a href=\"https://mp.weixin.qq.com/s/NXGHIVOWM5oyacGdGCTLsQ\" target=\"_blank\" rel=\"noopener\">阅读小红书相关报道</a><span class=\"src nowrap\">微信公众号</span>"
+            },
+            {
+              "id": "press-dailypapers-redknot-mla",
+              "html": "<a href=\"https://dailypapers.io/blogs/three-infrastructure-plays-that-make-ai-faster-reuse-routing-and-4-bit-attention\" target=\"_blank\" rel=\"noopener\">Three Infrastructure Plays That Make AI Faster: Reuse, Routing, and 4-Bit Attention</a><span class=\"src\">DailyPapers</span>"
+            },
+            {
               "id": "press-redknot-tongminghu",
               "html": "<a href=\"https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw\" target=\"_blank\" rel=\"noopener\">位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度</a><span class=\"src nowrap\">微信公众号 · 通明湖中心</span>"
             },

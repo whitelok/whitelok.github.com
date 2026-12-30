@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-30（上海大学论文按时间倒序排列）
+> 最后更新：2026-12-31（小红书新增微信报道与 DailyPapers 报道）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -738,3 +738,11 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-30：上海大学论文按时间倒序排列
 - 中英文首页沿用小红书论文从新到旧的顺序，上海大学的 5 篇依次为 JSS 2015、NSS 2014、CIT 2014、ICIS 2014、CSA 2013。同年按会议月份倒序排列，分别为 [NSS（10 月）](https://link.springer.com/book/10.1007/978-3-319-11698-3)、[CIT（9 月）](https://api.crossref.org/works/10.1109/CIT.2014.38) 和 [ICIS（6 月）](https://link.springer.com/book/10.1007/978-3-319-10509-3)。
 - 运行 scripts/maintain.py build、check 和 git diff --check。比对两版 JSON 和 HTML，确认仅对调 JSS 与 NSS 两项。Chrome 在 1440 和 375 像素宽度下的截图均显示 5 篇，顺序一致，无横向溢出。
+
+### 2026-12-31：小红书新增 DailyPapers 报道
+- 在中英文首页小红书媒体列表首位加入 [DailyPapers 对 RedKnot-MLA 的报道](https://dailypapers.io/blogs/three-infrastructure-plays-that-make-ai-faster-reuse-routing-and-4-bit-attention)，英文保留原题，中文使用译名。两版均由 14 篇增至 15 篇。
+- 运行 scripts/maintain.py build、check 和 git diff --check。已核对原文标题和论文链接，并通过 Chrome 检查两版的报道链接、来源、计数及 320、375、390、1440 像素宽度下的排版，查阅桌面和手机截图。
+
+### 2026-12-31：DailyPapers 保留英文原题，小红书新增微信报道
+- 将中文首页的 DailyPapers 标题改回英文原题。两版均在该条之前添加[微信报道](https://mp.weixin.qq.com/s/NXGHIVOWM5oyacGdGCTLsQ)，媒体计数增至 16 篇。微信要求验证，尚未核实原题和公众号名，暂用「阅读小红书相关报道」及对应英文链接文字。
+- 运行 scripts/maintain.py build、check 和 git diff --check。离线 Chrome 验证两版链接唯一、来源及计数正确，320、375、390、1440 像素宽度下均无横向溢出，并核对桌面和手机截图。
