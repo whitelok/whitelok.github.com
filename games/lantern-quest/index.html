@@ -2,15 +2,48 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101528">
-<title>长街夜行 · 柳湾村</title>
+<title>长街夜行·回灯录｜61 关国风像素冒险网页游戏</title>
+<meta name="description" content="在《长街夜行·回灯录》中，你是柳湾村的扎灯学徒。带上四面灯，和小狗阿黄一起闯过 61 关，解开沿途的机关，为十年前被洪水冲散的人们照亮归途。打开浏览器即可游玩，支持键鼠和触屏操作。">
+<link rel="canonical" href="https://whitelok.github.io/games/lantern-quest/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://whitelok.github.io/games/lantern-quest/">
+<meta property="og:title" content="长街夜行·回灯录｜61 关国风像素冒险网页游戏">
+<meta property="og:description" content="在《长街夜行·回灯录》中，你是柳湾村的扎灯学徒。带上四面灯，和小狗阿黄一起闯过 61 关，解开沿途的机关，为十年前被洪水冲散的人们照亮归途。打开浏览器即可游玩，支持键鼠和触屏操作。">
+<meta property="og:site_name" content="Karl Luo · 骆兆楷">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://whitelok.github.io/games/lantern-quest/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="《长街夜行》封面，提灯少年与小狗阿黄跃过月下灯市的屋脊">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="长街夜行·回灯录｜61 关国风像素冒险网页游戏">
+<meta name="twitter:description" content="在《长街夜行·回灯录》中，你是柳湾村的扎灯学徒。带上四面灯，和小狗阿黄一起闯过 61 关，解开沿途的机关，为十年前被洪水冲散的人们照亮归途。打开浏览器即可游玩，支持键鼠和触屏操作。">
+<meta name="twitter:image" content="https://whitelok.github.io/games/lantern-quest/og-cover.png">
+<meta name="twitter:image:alt" content="《长街夜行》封面，提灯少年与小狗阿黄跃过月下灯市的屋脊">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "长街夜行·回灯录",
+  "url": "https://whitelok.github.io/games/lantern-quest/",
+  "description": "在《长街夜行·回灯录》中，你是柳湾村的扎灯学徒。带上四面灯，和小狗阿黄一起闯过 61 关，解开沿途的机关，为十年前被洪水冲散的人们照亮归途。打开浏览器即可游玩，支持键鼠和触屏操作。",
+  "image": "https://whitelok.github.io/games/lantern-quest/og-cover.png",
+  "inLanguage": "zh-CN",
+  "genre": ["动作冒险", "解谜"],
+  "gamePlatform": "网页浏览器",
+  "playMode": "https://schema.org/SinglePlayer"
+}
+</script>
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-body,html{width:100%;height:100%;margin:0;overflow:hidden;background:#0d101f;touch-action:none;overscroll-behavior:none}
+body,html{width:100%;height:100%;margin:0;overflow:hidden;background:#0d101f;overscroll-behavior:none}
 body{display:flex;align-items:center;justify-content:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #bg{position:fixed;inset:-10%;background:center/cover;filter:blur(22px) brightness(.36);pointer-events:none}
-canvas{display:block;position:relative;touch-action:none;outline:0;box-shadow:0 0 48px #070813aa}
+canvas{display:block;position:relative;touch-action:pinch-zoom;outline:0;box-shadow:0 0 48px #070813aa}
 #loading{position:fixed;inset:0;z-index:2;display:grid;place-items:center;isolation:isolate;background:#13122a;color:#fff1cb;font:600 clamp(13px,2vmin,17px)/1.5 "PingFang SC","Microsoft YaHei",sans-serif;text-shadow:0 2px 2px #100924}
 #load-sheet{position:relative;width:min(100vw,177.7778vh)}
 #load-scene{aspect-ratio:16/9;background:#0e1735 var(--cover,none) center/100% 100% no-repeat;position:relative}
@@ -60,6 +93,7 @@ canvas{display:block;position:relative;touch-action:none;outline:0;box-shadow:0 
 </style>
 </head>
 <body>
+<h1 class="sr-only">长街夜行·回灯录｜61 关国风像素冒险网页游戏</h1>
 <div id="bg"></div>
 <div id="loading">
   <div id="load-sheet">
@@ -234,6 +268,7 @@ const startup=(()=>{
 'use strict';
 (()=>{
 const canvas=document.getElementById('game'), c=canvas.getContext('2d',{alpha:false}), bg=document.getElementById('bg')
+const gameTitle=document.title
 const M=Math, {sin,cos,atan2,hypot,abs,min,max,round,floor,PI}=M, TAU=PI*2
 const clamp=(v,a,b)=>max(a,min(v,b)), rnd=(a,b)=>a+M.random()*(b-a),pick=a=>a[floor(rnd(0,a.length))]
 const pt=(x,y)=>({x,y}), distance=(a,b)=>hypot(a.x-b.x,a.y-b.y), angle=(a,b)=>atan2(b.y-a.y,b.x-a.x)
@@ -362,8 +397,13 @@ function camera(jump=false){
 }
 const worldPos=(x,y)=>pt(x/cam.scale+cam.x,y/cam.scale+cam.y)
 const screenPos=o=>pt((o.x-cam.x)*cam.scale,(o.y-cam.y)*cam.scale)
+// A second finger is a game control while the stick or attack button is held.
+function syncTouchAction(){
+  canvas.style.touchAction=stick||pressed.has('attack')?'none':''
+}
 function cancelControl(){
   keys.clear();pressed.clear();pointers.clear();stick=null;waypoint=goal=queued=null
+  syncTouchAction()
 }
 let direct=false
 const chapterSlots=['ink','echo','sails','post','feast','moon','rain','loom','quill','chime','shade']
@@ -556,7 +596,7 @@ function enter(n,saved=null){
   }else if(n===1)notice(touch?'轻触灯笼，唤醒灯火':'靠近灯笼，按 E 唤醒灯火')
   state='play';syncAudio();fade=1;camera(true);refresh()
   startup.scene(maps[n])
-  document.title='长街夜行 · '+places[n]
+  document.title=gameTitle+' · '+places[n]
   if(n>=3&&n!==VILLAGE&&!saved){state='tale';fade=0}
   savePoint()
 }
@@ -767,7 +807,7 @@ function homecoming(result){
   scene=result===2?3:0;phase='return';waiting=result?2.5:1.65;fade=1
   hero.x=352;hero.y=223;hero.angle=PI/2;hero.inv=0;hero.walk=false
   dog.x=389;dog.y=223;dog.a=PI/2;dog.moving=false
-  document.title='长街夜行 · '+(result?endings[result].title:'一封河灯')
+  document.title=gameTitle+' · '+(result?endings[result].title:'一封河灯')
   startup.scene(maps[scene])
   camera(true);sound('heal')
 }
@@ -1300,7 +1340,7 @@ function inkFinish(){
   phase='springtime';state='springtime';refresh()
   hero.angle=PI/2;hero.inv=0;hero.walk=false
   savePoint();sound('heal')
-  document.title='长街夜行 · 画外春'
+  document.title=gameTitle+' · 画外春'
 }
 function inkMenuKey(k){
   const go=['Enter','Space','KeyE','KeyJ'].includes(k)
@@ -12074,6 +12114,7 @@ function bind(){
     }
     clickWorld(mouse)
   })
+  canvas.addEventListener('pointerdown',syncTouchAction)
   canvas.addEventListener('pointermove',e=>{
     mouse=local(e)
     if(state==='play'&&searchLit()&&pointers.get(e.pointerId)==='spot')focusSpot(mouse)
@@ -12091,6 +12132,7 @@ function bind(){
     if(name==='attack')pressed.delete('attack')
     if(stick?.id===e.pointerId)stick=null
     pointers.delete(e.pointerId)
+    syncTouchAction()
   }
   // Touch browsers can wait until the finger lifts before unlocking audio.
   canvas.addEventListener('pointerup',e=>{up(e);if(e.pointerType==='touch')unlock()})

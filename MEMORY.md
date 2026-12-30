@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-29（同步 psOBJ 论文正式题名）
+> 最后更新：2026-12-30（《长街夜行·回灯录》游戏页 SEO）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -722,3 +722,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-29：同步 psOBJ 论文正式题名
 - 将中英文首页上海大学经历中的论文标题统一为 [psOBJ: Defending against Traffic Analysis with pseudo-Objects](https://link.springer.com/chapter/10.1007/978-3-319-11698-3_8)，仅调整大小写，保留 NSS 2014 标记和 Springer 原链接。
 - 构建、一致性检查及 git diff --check 通过。Chrome 已核对两版题名和截图，320、375、390、1440 像素宽度均无横向溢出。
+
+### 2026-12-30：《长街夜行·回灯录》游戏页 SEO
+- 为 games/lantern-quest/index.html 增加标题、摘要、规范链接、屏幕阅读器可读的 H1、Open Graph、Twitter 大图卡片和 VideoGame JSON-LD。使用游戏原画 og-cover.png，规范网址加入根目录 sitemap.xml。仅有简体中文版，未添加其他语言链接。下次替换单文件发行版时需保留这些网站改动。
+- 保留关卡名和游戏全名，开放双指缩放，按住摇杆或攻击键时避免误缩放。已用本地 Chrome 验证标题、分享图、结构化数据、柳湾村和水镜街，并模拟手机横竖屏双指操作。游戏内嵌资源未改动。
