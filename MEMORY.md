@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-30（上海大学补充 CIT 2014 论文）
+> 最后更新：2026-12-30（上海大学论文按时间倒序排列）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -734,3 +734,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-30：上海大学补充 CIT 2014 论文
 - 中英文首页在 JSS 2015 之后补入 [MIC-GPU-CPU 心电仿真论文](https://ieeexplore.ieee.org/document/6984716/)，使用 IEEE 正式题名和 CIT 2014 标记。上海大学论文增至 5 篇，两版各有 25 篇。未核实该文的 SCI、EI 检索情况，原分项统计保持不变。
 - 运行 scripts/maintain.py build、check 和 git diff --check。Chrome 核对两版在 320、375、390、1440 像素宽度下的排版及截图，原有 24 篇的题名、链接、顺序和标记均未变。
+
+### 2026-12-30：上海大学论文按时间倒序排列
+- 中英文首页沿用小红书论文从新到旧的顺序，上海大学的 5 篇依次为 JSS 2015、NSS 2014、CIT 2014、ICIS 2014、CSA 2013。同年按会议月份倒序排列，分别为 [NSS（10 月）](https://link.springer.com/book/10.1007/978-3-319-11698-3)、[CIT（9 月）](https://api.crossref.org/works/10.1109/CIT.2014.38) 和 [ICIS（6 月）](https://link.springer.com/book/10.1007/978-3-319-10509-3)。
+- 运行 scripts/maintain.py build、check 和 git diff --check。比对两版 JSON 和 HTML，确认仅对调 JSS 与 NSS 两项。Chrome 在 1440 和 375 像素宽度下的截图均显示 5 篇，顺序一致，无横向溢出。

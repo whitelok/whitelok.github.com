@@ -567,12 +567,12 @@
           "summary_html": "学术论文 <span class=\"cnt\">{{count}} 篇 · SCI ×1 / EI ×4</span>",
           "items": [
             {
-              "id": "item-1",
-              "html": "<a href=\"https://link.springer.com/chapter/10.1007/978-3-319-11698-3_8\" target=\"_blank\" rel=\"noopener\">psOBJ: Defending against Traffic Analysis with pseudo-Objects</a><span class=\"badge\">NSS 2014</span>"
-            },
-            {
               "id": "item-2",
               "html": "<a href=\"https://www.sciencedirect.com/science/article/pii/S0164121215000138\" target=\"_blank\" rel=\"noopener\">Load-prediction scheduling algorithm for computer simulation of electrocardiogram in hybrid environments</a><span class=\"badge\">JSS 2015</span>"
+            },
+            {
+              "id": "item-1",
+              "html": "<a href=\"https://link.springer.com/chapter/10.1007/978-3-319-11698-3_8\" target=\"_blank\" rel=\"noopener\">psOBJ: Defending against Traffic Analysis with pseudo-Objects</a><span class=\"badge\">NSS 2014</span>"
             },
             {
               "id": "paper-cit-2014",
