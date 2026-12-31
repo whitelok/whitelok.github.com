@@ -75,7 +75,7 @@
     "language_label": "English"
   },
   "hero": {
-    "heading_html": "骆兆楷<span class=\"accent\">.</span><span class=\"zh-name\">Karl Luo</span>",
+    "heading_html": "骆兆楷<span class=\"accent\">.</span><span class=\"zh-name\" lang=\"en\">Karl Luo</span>",
     "role_html": "<b>小红书 · RedNote</b> — <b>模型工程负责人</b>",
     "links": [
       {
@@ -106,7 +106,7 @@
     ]
   },
   "footer": {
-    "copyright_html": "© 2026 骆兆楷 Karl Luo",
+    "copyright_html": "© 2026 骆兆楷 <span lang=\"en\">Karl Luo</span>",
     "links": [
       {
         "id": "link-1",
@@ -158,7 +158,7 @@
       "groups": [
         {
           "id": "group-1",
-          "summary_html": "学术论文 <span class=\"cnt\">{{count}} 篇 · <a href=\"https://scholar.google.com/citations?hl=en&user=tKJPx-oAAAAJ\" target=\"_blank\" rel=\"noopener\">Google Scholar ↗</a></span>",
+          "summary_html": "学术论文 <span class=\"cnt\">{{count}} 篇 · <a href=\"https://scholar.google.com/citations?hl=en&user=tKJPx-oAAAAJ\" target=\"_blank\" rel=\"noopener\" lang=\"en\">Google Scholar ↗</a></span>",
           "items": [
             {
               "id": "paper-redknot-mla-cross-prefix",
@@ -240,11 +240,11 @@
           "items": [
             {
               "id": "award-2026-season-2-extra-mile",
-              "html": "🏆 2026 第二赛季 <b>EXTRA MILE 奖</b>"
+              "html": "🏆 2026 第二赛季 <b><span lang=\"en\">EXTRA MILE</span> 奖</b>"
             },
             {
               "id": "item-1",
-              "html": "🏆 2025 小红书 Impact Challenge —— <b>业务突破奖（年度冠军）</b>"
+              "html": "🏆 2025 小红书 <span lang=\"en\">Impact Challenge</span> —— <b>业务突破奖（年度冠军）</b>"
             }
           ]
         },
@@ -338,23 +338,23 @@
           "items": [
             {
               "id": "item-1",
-              "html": "<a href=\"https://github.com/rednote-machine-learning\" target=\"_blank\" rel=\"noopener\">RedNote Machine Learning Team GitHub</a>"
+              "html": "<a href=\"https://github.com/rednote-machine-learning\" target=\"_blank\" rel=\"noopener\" lang=\"en\">RedNote Machine Learning Team GitHub</a>"
             },
             {
               "id": "item-2",
-              "html": "<a href=\"https://github.com/NVIDIA-NeMo/Megatron-Bridge/pull/3769\" target=\"_blank\" rel=\"noopener\">NVIDIA-NeMo/Megatron-Bridge</a><span class=\"src\">PR #3769</span> — [model] feat: add Qwen3.5 text model bridges (dense + MoE)"
+              "html": "<a href=\"https://github.com/NVIDIA-NeMo/Megatron-Bridge/pull/3769\" target=\"_blank\" rel=\"noopener\">NVIDIA-NeMo/Megatron-Bridge</a><span class=\"src\">PR #3769</span> — <span lang=\"en\">[model] feat: add Qwen3.5 text model bridges (dense + MoE)</span>"
             },
             {
               "id": "item-3",
-              "html": "<a href=\"https://github.com/sgl-project/sglang/pull/27551\" target=\"_blank\" rel=\"noopener\">sgl-project/sglang</a><span class=\"src\">PR #27551</span> — [dLLM] Make FDFO a framework capability for all dLLM algorithms"
+              "html": "<a href=\"https://github.com/sgl-project/sglang/pull/27551\" target=\"_blank\" rel=\"noopener\">sgl-project/sglang</a><span class=\"src\">PR #27551</span> — <span lang=\"en\">[dLLM] Make FDFO a framework capability for all dLLM algorithms</span>"
             },
             {
               "id": "item-4",
-              "html": "<a href=\"https://github.com/sgl-project/sglang/pull/27877\" target=\"_blank\" rel=\"noopener\">sgl-project/sglang</a><span class=\"src\">PR #27877</span> — [dLLM] Reuse block KV/req slots in place across FDFO rounds"
+              "html": "<a href=\"https://github.com/sgl-project/sglang/pull/27877\" target=\"_blank\" rel=\"noopener\">sgl-project/sglang</a><span class=\"src\">PR #27877</span> — <span lang=\"en\">[dLLM] Reuse block KV/req slots in place across FDFO rounds</span>"
             },
             {
               "id": "pr-megatron-lm-9824",
-              "html": "<a href=\"https://github.com/NVIDIA/Megatron-LM/pull/9824\" target=\"_blank\" rel=\"noopener\">NVIDIA/Megatron-LM</a><span class=\"src\">PR #9824</span> — Preserve student logits for offline distillation"
+              "html": "<a href=\"https://github.com/NVIDIA/Megatron-LM/pull/9824\" target=\"_blank\" rel=\"noopener\">NVIDIA/Megatron-LM</a><span class=\"src\">PR #9824</span> — <span lang=\"en\">Preserve student logits for offline distillation</span>"
             }
           ]
         }
@@ -536,9 +536,9 @@
   "education": [
     {
       "id": "education-1",
-      "school_html": "上海大学 · Shanghai University",
+      "school_html": "上海大学 · <span lang=\"en\">Shanghai University</span>",
       "degree_html": "硕士研究生 — 高性能计算与并行计算",
-      "year_html": "2013 — 2016 · 一等荣誉（First Honour）",
+      "year_html": "2013 — 2016 · 一等荣誉（<span lang=\"en\">First Honour</span>）",
       "groups": [
         {
           "id": "group-1",
@@ -600,7 +600,7 @@
     },
     {
       "id": "education-2",
-      "school_html": "广州大学 · Guangzhou University",
+      "school_html": "广州大学 · <span lang=\"en\">Guangzhou University</span>",
       "degree_html": "本科 — 应用数学系信息安全专业（密码学方向）",
       "year_html": "2009 — 2013 · GPA 3.75",
       "groups": [

@@ -75,8 +75,8 @@
     "language_label": "中文"
   },
   "hero": {
-    "heading_html": "Karl Luo<span class=\"accent\">.</span><span class=\"zh-name\">骆兆楷</span>",
-    "role_html": "Director of <b>Machine Learning Systems</b> @ <b>RedNote · 小红书</b>",
+    "heading_html": "Karl Luo<span class=\"accent\">.</span><span class=\"zh-name\" lang=\"zh-CN\">骆兆楷</span>",
+    "role_html": "Director of <b>Machine Learning Systems</b> @ <b>RedNote · <span lang=\"zh-CN\">小红书</span></b>",
     "links": [
       {
         "id": "link-1",
@@ -134,13 +134,13 @@
   "experience": [
     {
       "id": "experience-1",
-      "heading_html": "<span class=\"co\"><a href=\"https://www.xiaohongshu.com\" target=\"_blank\" rel=\"noopener\">Xiaohongshu · 小红书</a></span> — Director of Machine Learning Systems",
+      "heading_html": "<span class=\"co\"><a href=\"https://www.xiaohongshu.com\" target=\"_blank\" rel=\"noopener\">Xiaohongshu · <span lang=\"zh-CN\">小红书</span></a></span> — Director of Machine Learning Systems",
       "time_html": "Aug 2025 — Present · China",
       "subtitle_html": "",
       "bullets": [
         {
           "id": "bullet-1",
-          "html": "Lead the <b>Machine Learning Infrastructure</b> team that powers Xiaohongshu (小红书) and RedNote's core <b>Search, Ads, and Recommendation</b> systems, serving as both <b>technical lead and hands-on core contributor</b>."
+          "html": "Lead the <b>Machine Learning Infrastructure</b> team that powers Xiaohongshu (<span lang=\"zh-CN\">小红书</span>) and RedNote's core <b>Search, Ads, and Recommendation</b> systems, serving as both <b>technical lead and hands-on core contributor</b>."
         },
         {
           "id": "bullet-2",
@@ -148,7 +148,7 @@
         },
         {
           "id": "bullet-3",
-          "html": "Built a highly performance-optimized <b>LLM serving framework</b> — deployed in production Agent scenarios such as <b>Xiaohongshu AI Search (AI搜索)</b> and <b>Diandian (点点)</b>, serving <b>300 million MAU</b>."
+          "html": "Built a highly performance-optimized <b>LLM serving framework</b> — deployed in production Agent scenarios such as <b>Xiaohongshu AI Search (<span lang=\"zh-CN\">AI搜索</span>)</b> and <b>Diandian (<span lang=\"zh-CN\">点点</span>)</b>, serving <b>300 million MAU</b>."
         },
         {
           "id": "bullet-4",
@@ -268,7 +268,7 @@
           "items": [
             {
               "id": "press-wechat-nxghivow",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/NXGHIVOWM5oyacGdGCTLsQ\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">小红书携手亚马逊云科技，让推荐模型自我迭代</a> <span class=\"src nowrap\">WeChat · 亚马逊云科技</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/NXGHIVOWM5oyacGdGCTLsQ\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">小红书携手亚马逊云科技，让推荐模型自我迭代</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">亚马逊云科技</span></span>"
             },
             {
               "id": "press-dailypapers-redknot-mla",
@@ -276,15 +276,15 @@
             },
             {
               "id": "press-redknot-tongminghu",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度</a> <span class=\"src nowrap\">WeChat · 通明湖中心</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/BZhKCtHBVQK5xHj8cmI-vw\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">位置无关缓存系统RedKnot发布，优化RAG与智能体工作负载并提升整体并发度</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">通明湖中心</span></span>"
             },
             {
               "id": "press-sparsegear",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/7anhf5KS7hhOUk_lQjo4gA\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">揭秘小红书自研稀疏训练引擎 SparseGear：面向搜广推模型 Scaling Up 的资源协同与 HBM-Friendly 架构</a> <span class=\"src nowrap\">WeChat · 小红书技术REDtech</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/7anhf5KS7hhOUk_lQjo4gA\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">揭秘小红书自研稀疏训练引擎 SparseGear：面向搜广推模型 Scaling Up 的资源协同与 HBM-Friendly 架构</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">小红书技术REDtech</span></span>"
             },
             {
               "id": "item-1",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/qRrZvL0aZzYI82djFSrLug\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">让 KV Cache「按头分家」：小红书 RedKnot 如何重做长文本推理新引擎</a> <span class=\"src nowrap\">WeChat · 小红书技术REDtech</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/qRrZvL0aZzYI82djFSrLug\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">让 KV Cache「按头分家」：小红书 RedKnot 如何重做长文本推理新引擎</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">小红书技术REDtech</span></span>"
             },
             {
               "id": "item-2",
@@ -296,7 +296,7 @@
             },
             {
               "id": "item-4",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/Ej0bYULumxqFuXKZ42ZAfA?scene=1\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">谢涛出席2026电力信息通信新技术大会，阐释AI时代的智能体基础设施创新与开源生态构建</a> <span class=\"src nowrap\">WeChat · 通明湖中心</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/Ej0bYULumxqFuXKZ42ZAfA?scene=1\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">谢涛出席2026电力信息通信新技术大会，阐释AI时代的智能体基础设施创新与开源生态构建</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">通明湖中心</span></span>"
             },
             {
               "id": "item-5",
@@ -304,15 +304,15 @@
             },
             {
               "id": "item-6",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/jUIiv4UNPf58nCF2wc9qvw\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">OneModel：小红书把三个业务的终排并成一个模型</a> <span class=\"src nowrap\">WeChat · 推广搜老油条</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/jUIiv4UNPf58nCF2wc9qvw\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">OneModel：小红书把三个业务的终排并成一个模型</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">推广搜老油条</span></span>"
             },
             {
               "id": "item-7",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/XoeYUeXodZ84JvxedPiW5Q\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">小红书 OneModel：单模型解决推荐、广告、电商排序问题</a> <span class=\"src nowrap\">WeChat · 机器很不爱学习</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/XoeYUeXodZ84JvxedPiW5Q\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">小红书 OneModel：单模型解决推荐、广告、电商排序问题</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">机器很不爱学习</span></span>"
             },
             {
               "id": "item-8",
-              "html": "<a href=\"https://mp.weixin.qq.com/s/W2PFlau62gtQjfXEL_EkHQ\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">GR-Inference：让搜索生成式召回更高效</a> <span class=\"src nowrap\">WeChat · 小红书技术REDtech</span>"
+              "html": "<a href=\"https://mp.weixin.qq.com/s/W2PFlau62gtQjfXEL_EkHQ\" target=\"_blank\" rel=\"noopener\" lang=\"zh-CN\">GR-Inference：让搜索生成式召回更高效</a> <span class=\"src nowrap\">WeChat · <span lang=\"zh-CN\">小红书技术REDtech</span></span>"
             },
             {
               "id": "item-9",
@@ -362,25 +362,25 @@
     },
     {
       "id": "experience-2",
-      "heading_html": "<span class=\"co\">Tencent · 腾讯</span> — Deep Learning Framework Senior Staff",
+      "heading_html": "<span class=\"co\">Tencent · <span lang=\"zh-CN\">腾讯</span></span> — Deep Learning Framework Senior Staff",
       "time_html": "May 2020 — Aug 2025 · 5 yrs 4 mos · Shenzhen",
       "subtitle_html": "",
       "bullets": [
         {
           "id": "bullet-1",
-          "html": "Founded the open-source LLM inference engine <b>KsanaLLM (一念)</b> (<a href=\"https://github.com/Tencent/KsanaLLM\" target=\"_blank\" rel=\"noopener\">github.com/Tencent/KsanaLLM</a>) as main contributor — throughput <b>45% higher than SOTA frameworks SGLang &amp; vLLM</b> on DeepSeek V3/R1 (benchmark 2025-06-13), deployed for <a href=\"https://ima.qq.com/\" target=\"_blank\" rel=\"noopener\">ima.copilot</a>, QQ AI Agents, etc."
+          "html": "Founded the open-source LLM inference engine <b>KsanaLLM (<span lang=\"zh-CN\">一念</span>)</b> (<a href=\"https://github.com/Tencent/KsanaLLM\" target=\"_blank\" rel=\"noopener\">github.com/Tencent/KsanaLLM</a>) as main contributor — throughput <b>45% higher than SOTA frameworks SGLang &amp; vLLM</b> on DeepSeek V3/R1 (benchmark 2025-06-13), deployed for <a href=\"https://ima.qq.com/\" target=\"_blank\" rel=\"noopener\">ima.copilot</a>, QQ AI Agents, etc."
         },
         {
           "id": "bullet-2",
-          "html": "Developed AI infrastructure for Tencent's <b>Hunyuan (混元) LLM</b> across NVIDIA GPU, Huawei Ascend (昇腾) NPU, and Enflame (燧原) / ZiXiao (紫霄) GCU."
+          "html": "Developed AI infrastructure for Tencent's <b>Hunyuan (<span lang=\"zh-CN\">混元</span>) LLM</b> across NVIDIA GPU, Huawei Ascend (<span lang=\"zh-CN\">昇腾</span>) NPU, and Enflame (<span lang=\"zh-CN\">燧原</span>) / ZiXiao (<span lang=\"zh-CN\">紫霄</span>) GCU."
         },
         {
           "id": "bullet-3",
-          "html": "Co-founded the <b>Venus AI Draw Engine</b> — VLM &amp; diffusion (video/image generation) inference acceleration for Tencent Zenvideo (智影) and game art assets (Honor of Kings 王者荣耀, PUBG Mobile 和平精英)."
+          "html": "Co-founded the <b>Venus AI Draw Engine</b> — VLM &amp; diffusion (video/image generation) inference acceleration for Tencent Zenvideo (<span lang=\"zh-CN\">智影</span>) and game art assets (Honor of Kings <span lang=\"zh-CN\">王者荣耀</span>, PUBG Mobile <span lang=\"zh-CN\">和平精英</span>)."
         },
         {
           "id": "bullet-4",
-          "html": "Co-founded <b>Numerous (无量)</b>, PCG's heterogeneous ML platform for large-scale recommender training &amp; inference across QQ, Tencent Video &amp; QQ Music — <b>10B+ queries/day</b>; main architect of GameLoop's (<a href=\"https://www.gameloop.com/\" target=\"_blank\" rel=\"noopener\">gameloop.com</a>) international federated learning framework."
+          "html": "Co-founded <b>Numerous (<span lang=\"zh-CN\">无量</span>)</b>, PCG's heterogeneous ML platform for large-scale recommender training &amp; inference across QQ, Tencent Video &amp; QQ Music — <b>10B+ queries/day</b>; main architect of GameLoop's (<a href=\"https://www.gameloop.com/\" target=\"_blank\" rel=\"noopener\">gameloop.com</a>) international federated learning framework."
         },
         {
           "id": "bullet-5",
@@ -446,9 +446,9 @@
     },
     {
       "id": "experience-3",
-      "heading_html": "<span class=\"co\">Alibaba Group · 阿里巴巴</span> — Deep Learning Platform Engineer",
+      "heading_html": "<span class=\"co\">Alibaba Group · <span lang=\"zh-CN\">阿里巴巴</span></span> — Deep Learning Platform Engineer",
       "time_html": "Oct 2018 — May 2020 · 1 yr 8 mos · Hangzhou",
-      "subtitle_html": "DAMO Academy (达摩院) · Autonomous Driving Lab (自动驾驶实验室) · Automated Logistics Transportation Project (自动驾驶物流车项目 · 小蛮驴)",
+      "subtitle_html": "DAMO Academy (<span lang=\"zh-CN\">达摩院</span>) · Autonomous Driving Lab (<span lang=\"zh-CN\">自动驾驶实验室</span>) · Automated Logistics Transportation Project (<span lang=\"zh-CN\">自动驾驶物流车项目</span> · <span lang=\"zh-CN\">小蛮驴</span>)",
       "bullets": [
         {
           "id": "bullet-1",
@@ -456,7 +456,7 @@
         },
         {
           "id": "bullet-2",
-          "html": "Accelerated inference via <b>TVM</b> operator tuning and custom operator development for NVIDIA GPU &amp; Huawei NPU; built the <b>edge inference engine</b> on Autopilot for the Xiaomanlv (小蛮驴) autonomous logistics vehicle."
+          "html": "Accelerated inference via <b>TVM</b> operator tuning and custom operator development for NVIDIA GPU &amp; Huawei NPU; built the <b>edge inference engine</b> on Autopilot for the Xiaomanlv (<span lang=\"zh-CN\">小蛮驴</span>) autonomous logistics vehicle."
         }
       ],
       "groups": [
@@ -503,7 +503,7 @@
     },
     {
       "id": "experience-5",
-      "heading_html": "<span class=\"co\">Ele.me · 饿了么</span> — Engineer Intern",
+      "heading_html": "<span class=\"co\">Ele.me · <span lang=\"zh-CN\">饿了么</span></span> — Engineer Intern",
       "time_html": "Sep 2015 — Mar 2016 · Shanghai",
       "subtitle_html": "",
       "bullets": [

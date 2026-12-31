@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-31（中文首页为英文论文和 DailyPapers 标题标注语言）
+> 最后更新：2026-12-31（补齐中英文首页混排文字的语言标记）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -772,3 +772,8 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-31：中文首页为英文论文和 DailyPapers 标题标注语言
 - 为小红书 18 篇、腾讯 1 篇、上海大学 5 篇、广州大学 1 篇英文论文和 DailyPapers 的 1 条英文报道标题添加 `lang="en"`。移除这 26 个新增属性后，中文 HTML 与原版逐字节一致，英文首页未变。
 - 运行 scripts/maintain.py build、check 和 git diff --check。Chrome 检查两版首页的标题、网址、来源和语言。中文首页的四组论文和 DailyPapers 在 320、375、390、1440 像素宽度下共 20 组前后截图完全一致。
+
+### 2026-12-31：补齐中英文首页混排文字的语言标记
+- 英文首页新增 32 处 `lang="zh-CN"`，包括语言切换、中文姓名、公司、产品、项目及 8 条微信署名中的公众号名称。WeChat 仍继承英文。中文首页新增 22 处 `lang="en"`，包括语言切换、英文姓名和校名、个人及团队链接、4 条 PR 说明、奖项和荣誉。
+- 从 JSON 和模板重新生成首页。原有 44 处标题语言标记、文案、URL、样式、脚本和两版 head 均保持不变。运行 scripts/maintain.py build、check 和 git diff --check。
+- Chrome 核对两版正文共 98 处局部语言标记，对比 320、375、390、1440 像素宽度的截图与排版。文字换行、控件位置和高度均未改变。部分字形的像素有细微差异，英文页个别文字框的宽度差为 1/64 CSS 像素。
