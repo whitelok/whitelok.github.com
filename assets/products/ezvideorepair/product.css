@@ -113,7 +113,13 @@ summary { cursor:pointer }
 @media(max-width:790px) {
   .nav { gap:10px; min-height:58px }
   .brand { font-size:17px; gap:6px }
-  .nav-links { display:none; position:absolute; top:100%; inset-inline:0; padding:12px 5%; background:#090a15f7; border-block:1px solid var(--line) }
+  /* Collapse the navigation only once its toggle works. */
+  .site-header:has(.menu-toggle[hidden]) { position:relative; background:#010514 }
+  .nav:has(.menu-toggle[hidden]) { flex-wrap:wrap; padding-top:10px; row-gap:0 }
+  .menu-toggle[hidden] + .nav-links { order:2; flex:1 0 100%; flex-wrap:wrap; gap:0 12px; justify-content:space-between }
+  .language-fallback { margin-inline-start:auto }
+  .locale-links { max-height:calc(100dvh - 80px); overflow-y:auto }
+  .menu-toggle:not([hidden]) + .nav-links { display:none; position:absolute; top:100%; inset-inline:0; padding:12px 5%; background:#090a15f7; border-block:1px solid var(--line) }
   .nav-links a { padding-block:12px }
   .menu-toggle:not([hidden]) { display:grid; place-items:center; order:1; color:inherit; background:none; border:0; width:36px; height:44px; padding:6px; cursor:pointer }
   .menu-toggle[aria-expanded=true] + .nav-links { display:grid; gap:0 }

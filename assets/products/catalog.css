@@ -9,13 +9,13 @@ a:focus-visible { outline:3px solid #6554d5; outline-offset:5px }
 nav,main,footer { max-width:1080px; margin:auto; padding-inline:28px }
 nav { display:flex; justify-content:space-between; align-items:center; padding-block:28px; gap:20px }
 nav a { font-size:13px; font-weight:600; color:#565d6b }
-nav a:hover { color:#e01a36 }
+nav a:hover { color:#cf1630 }
 header { padding:40px 0 36px }
-.eyebrow { font:600 12px ui-monospace,monospace; letter-spacing:2px; color:#e01a36; text-transform:uppercase; margin:0 0 16px }
+.eyebrow { font:600 12px ui-monospace,monospace; letter-spacing:2px; color:#cf1630; text-transform:uppercase; margin:0 0 16px }
 h1 { font-size:clamp(36px,6vw,60px); letter-spacing:-.04em; line-height:1.12; margin:0 0 16px }
 header p:last-child { max-width:580px; color:#565d6b; font-size:17px; margin:0 }
 .grid { display:grid; gap:24px; padding-bottom:48px }
-footer { padding-bottom:32px; font-size:12px; color:#6c7382 }
+footer { padding-bottom:32px; font-size:12px; color:#687080 }
 
 .product {
   position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center;

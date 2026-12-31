@@ -49,8 +49,10 @@ document.addEventListener('click', event => {
   const bufferStatus = controls.querySelector('.buffer-status bdi');
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style: 'percent'});
   const available = () => videos.filter(video => !video.error);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let pausedByUser = false;
+  let motionPaused = reducedMotion.matches;
   let frame;
 
   function updateBuffer() {
@@ -101,7 +103,9 @@ document.addEventListener('click', event => {
   function updatePlayback() {
     const group = available();
     const ready = group.every(video => video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA);
-    const play = visible && !document.hidden && !pausedByUser && group.length > 0;
+    // In reduced motion, manual playback lasts only for this visit to the comparison.
+    if (!visible || document.hidden) motionPaused = reducedMotion.matches;
+    const play = visible && !document.hidden && !pausedByUser && !motionPaused && group.length > 0;
     controls.hidden = !group.length;
     toggle.classList.toggle('playing', play);
     toggle.setAttribute('aria-label', play ? toggle.dataset.pause : toggle.dataset.play);
@@ -152,6 +156,7 @@ document.addEventListener('click', event => {
 
   toggle.addEventListener('click', () => {
     pausedByUser = toggle.classList.contains('playing');
+    motionPaused = false;
     updatePlayback();
     if (pausedByUser) {
       const [lead, ...others] = available();
@@ -164,6 +169,10 @@ document.addEventListener('click', event => {
   });
 
   // The clips can buffer immediately, but only play while the comparison is visible.
+  reducedMotion.addEventListener('change', () => {
+    motionPaused = reducedMotion.matches;
+    updatePlayback();
+  });
   document.addEventListener('visibilitychange', updatePlayback);
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

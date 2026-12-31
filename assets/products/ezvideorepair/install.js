@@ -186,14 +186,14 @@
     "Wiederholen",
     "Apple-Anleitung zum Öffnen von Apps",
     "Selbst signierte Version installieren",
-    "Doppelklicke auf die DMG-Datei von dieser Website. Ziehe EZVideoRepair in den Ordner „Programme“. Warte, bis der Kopiervorgang abgeschlossen ist, und wirf das Image aus.",
-    "Versuche zuerst, die App zu öffnen",
-    "Öffne EZVideoRepair im Ordner „Programme“. Startet die App normal, ist die Installation abgeschlossen. Die nächsten beiden Schritte entfallen.",
+    "Doppelklicken Sie auf die DMG-Datei von dieser Website. Ziehen Sie EZVideoRepair in den Ordner „Programme“. Warten Sie, bis der Kopiervorgang abgeschlossen ist, und werfen Sie das Image aus.",
+    "Öffnen Sie zunächst die App",
+    "Öffnen Sie EZVideoRepair im Ordner „Programme“. Startet die App normal, ist die Installation abgeschlossen. Die nächsten beiden Schritte entfallen.",
     "Nur bei nicht verifiziertem Entwickler",
-    "Prüfe, ob die Datei von dieser Website stammt und du ihr vertraust. Öffne „Systemeinstellungen“ → „Datenschutz & Sicherheit“ und scrolle zu „Sicherheit“.",
+    "Prüfen Sie, ob die Datei von dieser Website stammt und Sie ihr vertrauen. Öffnen Sie „Systemeinstellungen“ → „Datenschutz & Sicherheit“ und scrollen Sie zu „Sicherheit“.",
     "Nur diese App erlauben",
-    "Prüfe den Namen. Klicke auf „Öffnen“, falls angezeigt, und dann auf „Dennoch öffnen“. Bestätige deine Identität, wenn du dazu aufgefordert wirst. Die Option ist meist etwa eine Stunde nach dem Öffnungsversuch verfügbar.",
-    "Brich die Installation bei Warnungen vor Schäden oder Schadsoftware ab. Lass die Schutzfunktionen des Systems eingeschaltet."
+    "Prüfen Sie den Namen. Klicken Sie auf „Öffnen“, falls angezeigt, und dann auf „Dennoch öffnen“. Bestätigen Sie Ihre Identität, wenn Sie dazu aufgefordert werden. Die Option ist meist etwa eine Stunde nach dem Öffnungsversuch verfügbar.",
+    "Brechen Sie die Installation bei Warnungen vor Schäden oder Schadsoftware ab. Lassen Sie die Schutzfunktionen des Systems eingeschaltet."
   ]
 };
   const strings = copy[document.documentElement.lang];
@@ -226,19 +226,21 @@
   dialog.innerHTML = `
     <header><span id="install-title">${trigger.textContent}</span>
       <button class="dismiss" aria-label="${close}" autofocus>×</button></header>
-    <div class="scene" aria-hidden="true"></div>
-    <div class="steps" aria-hidden="true"></div>
-    <div class="caption" aria-live="polite" aria-atomic="true"></div>
+    <div class="guide-body" tabindex="0" role="region" aria-labelledby="install-title">
+      <div class="scene" aria-hidden="true"></div>
+      <div class="steps" aria-hidden="true"></div>
+      <div class="caption" aria-live="polite" aria-atomic="true"></div>
+      <p class="warning">${stop} <a href="${trigger.href}" target="_blank" rel="noopener">${apple} ↗</a></p>
+    </div>
     <footer>
       <button class="toggle"></button>
       <button class="back">${prev}</button>
       <button class="forward"></button>
-    </footer>
-    <p class="warning">${stop} <a href="${trigger.href}" target="_blank" rel="noopener">${apple} ↗</a></p>`;
+    </footer>`;
   document.body.append(dialog);
   const get = selector => dialog.querySelector(selector);
   const last = slides.length - 1;
-  let index = 0, timer, playing;
+  let index = 0, timer, playing, opener;
   function setPlayback(value) {
     clearTimeout(timer);
     playing = value && index < last && !document.hidden;
@@ -255,6 +257,7 @@
       <div class="visual ${style}" ${!index ? 'dir="ltr"' : ""}>${image}</div></div>`;
     get(".steps").innerHTML = slides.map((_, i) => `<i class="${i <= index ? "seen" : ""}"></i>`).join("");
     get(".caption").innerHTML = `<h3><bdi>${index+1}/${slides.length}</bdi> · ${title}</h3><p>${description}</p>`;
+    if (!run || index === 0) get(".guide-body").scrollTop = 0;
     get(".back").disabled = !index;
     get(".forward").textContent = index === last ? close : next;
     setPlayback(run);
@@ -262,6 +265,7 @@
   function openGuide(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    opener = event.currentTarget;
     dialog.showModal();
     show(0, !matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
@@ -274,7 +278,13 @@
     dialog.classList.remove("manual");
     index === last ? show(0, true) : setPlayback(!playing);
   };
-  dialog.addEventListener("close", () => setPlayback(false));
+  dialog.addEventListener("close", () => {
+    setPlayback(false);
+    // The mobile menu collapses when its guide link is activated.
+    const target = opener?.getClientRects().length ? opener : document.querySelector(".menu-toggle");
+    target?.focus({preventScroll:true});
+    opener = null;
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && dialog.open) setPlayback(false);
   });
