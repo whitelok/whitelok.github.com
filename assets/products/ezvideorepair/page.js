@@ -48,11 +48,14 @@ document.addEventListener('click', event => {
   const timeline = controls.querySelector('input');
   const bufferStatus = controls.querySelector('.buffer-status bdi');
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style: 'percent'});
-  const available = () => videos.filter(video => !video.error);
+  const failed = new Set();
+  const available = () => videos.filter(video => !failed.has(video));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let pausedByUser = false;
   let motionPaused = reducedMotion.matches;
+  let scrubbing = false;
+  let lastPreview = 0;
   let frame;
 
   function updateBuffer() {
@@ -102,7 +105,7 @@ document.addEventListener('click', event => {
 
   function updatePlayback() {
     const group = available();
-    const ready = group.every(video => video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA);
+    const ready = group.every(video => !video.seeking && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA);
     // In reduced motion, manual playback lasts only for this visit to the comparison.
     if (!visible || document.hidden) motionPaused = reducedMotion.matches;
     const play = visible && !document.hidden && !pausedByUser && !motionPaused && group.length > 0;
@@ -113,7 +116,7 @@ document.addEventListener('click', event => {
     for (const video of group) {
       // Start loading via play() even on mobile browsers that ignore preload.
       // Hold the faster clips until all three have enough data.
-      if (!play || (!ready && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA)) {
+      if (!play || scrubbing || (!ready && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA)) {
         video.pause();
         continue;
       }
@@ -125,7 +128,7 @@ document.addEventListener('click', event => {
         updatePlayback();
       });
     }
-    if (play && ready) frame = requestAnimationFrame(track);
+    if (play && ready && !scrubbing) frame = requestAnimationFrame(track);
   }
 
   timeline.disabled = true;
@@ -133,12 +136,16 @@ document.addEventListener('click', event => {
     video.controls = false;
     video.muted = true;
     const error = video.parentElement.querySelector('.demo-error');
-    error.hidden = !video.error;
-    video.addEventListener('error', () => {
+    const onFailure = () => {
+      failed.add(video);
       error.hidden = false;
       updateBuffer();
       updatePlayback();
-    });
+    };
+    video.addEventListener('error', onFailure);
+    // A failed AV1 source can still fall back to H.264. Only report the last failure.
+    video.querySelector('source:last-of-type')?.addEventListener('error', onFailure);
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) onFailure();
     // Preloaded clips may have metadata before this deferred script runs.
     const initTimeline = () => {
       timeline.max = video.duration;
@@ -151,6 +158,7 @@ document.addEventListener('click', event => {
       video.addEventListener(event, updateBuffer);
     }
     video.addEventListener('canplay', updatePlayback);
+    video.addEventListener('seeked', updatePlayback);
     video.addEventListener('waiting', updatePlayback);
   }
 
@@ -160,13 +168,54 @@ document.addEventListener('click', event => {
     updatePlayback();
     if (pausedByUser) {
       const [lead, ...others] = available();
-      for (const video of others) video.currentTime = lead.currentTime;
+      for (const video of others) {
+        if (Math.abs(video.currentTime - lead.currentTime) > 0.016) video.currentTime = lead.currentTime;
+      }
     }
+  });
+
+  function seek(group, time) {
+    for (const video of group) {
+      if (Math.abs(video.currentTime - time) > 0.001) video.currentTime = time;
+    }
+  }
+
+  function bufferedAt(video, time) {
+    const ranges = video.buffered;
+    for (let i = 0; i < ranges.length; i++) {
+      if (ranges.start(i) <= time && time < ranges.end(i)) return true;
+    }
+    return false;
+  }
+
+  // Preview only common buffered frames during a drag. Seeking through gaps
+  // would repeatedly cancel and restart three independent range requests.
+  timeline.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    scrubbing = true;
+    lastPreview = 0;
+    updatePlayback();
   });
   timeline.addEventListener('input', () => {
     updatePosition();
-    for (const video of available()) video.currentTime = timeline.valueAsNumber;
+    const group = available();
+    const time = timeline.valueAsNumber;
+    const now = performance.now();
+    if (scrubbing && (now - lastPreview < 80 ||
+        !group.every(video => !video.seeking && bufferedAt(video, time)))) return;
+    lastPreview = now;
+    seek(group, time);
   });
+  function finishDrag() {
+    if (!scrubbing) return;
+    scrubbing = false;
+    seek(available(), timeline.valueAsNumber);
+    updatePlayback();
+  }
+  timeline.addEventListener('change', finishDrag);
+  timeline.addEventListener('blur', finishDrag);
+  window.addEventListener('pointerup', finishDrag);
+  window.addEventListener('pointercancel', finishDrag);
 
   // The clips can buffer immediately, but only play while the comparison is visible.
   reducedMotion.addEventListener('change', () => {

@@ -1,5 +1,6 @@
 """Publish static pages and compatibility redirects for legacy URLs."""
 import argparse
+import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
@@ -12,13 +13,21 @@ class ProductComparison(HTMLParser):
         super().__init__()
         self.players = []
         self.walkthroughs = []
+        self.sources = None
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == 'video' and attributes.get('id') == 'workspace-video':
             self.walkthroughs.append((attributes.get('src'), attributes.get('poster')))
         elif tag == 'video':
-            self.players.append(attributes)
+            self.sources = []
+            self.players.append((attributes, self.sources))
+        elif tag == 'source' and self.sources is not None:
+            self.sources.append((attributes.get('src'), attributes.get('type')))
+
+    def handle_endtag(self, tag):
+        if tag == 'video':
+            self.sources = None
 
 
 def check_product_comparison(source, data):
@@ -39,15 +48,28 @@ def check_product_comparison(source, data):
             raise ValueError(f'{source}: expected local asset {path}')
     if len(comparison.players) != len(clips):
         raise ValueError(f'{source}: expected separate original, V2 and V1 players')
-    for player, clip in zip(comparison.players, clips):
+    for (player, sources), clip in zip(comparison.players, clips):
         if not {'controls', 'muted', 'playsinline', 'loop'}.issubset(player):
             raise ValueError(f'{source}: missing comparison playback attributes on {clip}')
         if player.get('preload') != 'auto':
             raise ValueError(f'{source}: expected {clip} to preload before scrolling')
-        for attr, suffix in [('src', 'mp4'), ('poster', 'jpg')]:
-            media = f'{directory}/{clip}.{suffix}'
-            if player.get(attr) != media or not (ROOT / media.lstrip('/')).is_file():
-                raise ValueError(f'{source}: expected comparison {attr} {media}')
+        poster = f'{directory}/{clip}.jpg'
+        mp4 = f'{directory}/{clip}.mp4'
+        if player.get('poster') != poster or not (ROOT / poster.lstrip('/')).is_file():
+            raise ValueError(f'{source}: expected comparison poster {poster}')
+        if not (ROOT / mp4.lstrip('/')).is_file():
+            raise ValueError(f'{source}: missing {mp4}')
+        if clip == 'original':
+            if player.get('src') != mp4 or sources:
+                raise ValueError(f'{source}: expected unmodified original {mp4}')
+            continue
+        av1 = f'{directory}/{clip}-av1.mp4'
+        version = hashlib.sha256((ROOT / av1.lstrip('/')).read_bytes()).hexdigest()[:10]
+        level = '05' if clip == 'ezvr-flash-v2' else '04'
+        expected = [(f'{av1}?v={version}', f'video/mp4; codecs="av01.0.{level}M.08"'),
+                    (mp4, 'video/mp4')]
+        if 'src' in player or sources != expected:
+            raise ValueError(f'{source}: expected AV1 with H.264 fallback for {clip}')
 
 
 def redirect_page(target):
