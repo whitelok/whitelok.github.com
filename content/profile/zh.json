@@ -16,12 +16,12 @@
     "og:image:type": "image/png",
     "og:image:width": "1200",
     "og:image:height": "630",
-    "og:image:alt": "Karl Luo — Machine Learning Systems & AI Infrastructure",
+    "og:image:alt": "骆兆楷（Karl Luo）— 机器学习系统与 AI 基础设施。右侧是红日和由水墨与网格线勾勒的群山。",
     "twitter:card": "summary_large_image",
     "twitter:title": "骆兆楷 Karl Luo — 小红书模型工程负责人",
     "twitter:description": "骆兆楷（Karl Luo）现任小红书模型工程负责人，为数亿用户构建 AI 基础设施。了解其在大模型推理、机器学习系统与性能优化方面的工作经历、学术论文、开源贡献及教育背景。",
     "twitter:image": "https://whitelok.github.io/og-cover.png",
-    "twitter:image:alt": "Karl Luo — Machine Learning Systems & AI Infrastructure"
+    "twitter:image:alt": "骆兆楷（Karl Luo）— 机器学习系统与 AI 基础设施。右侧是红日和由水墨与网格线勾勒的群山。"
   },
   "structured_data": {
     "@context": "https://schema.org",

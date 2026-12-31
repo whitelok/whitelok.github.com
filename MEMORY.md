@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-31（产品列表和 EZVideoRepair 多语产品页补充英文标记）
+> 最后更新：2026-12-31（双语首页可读性、锚点、无障碍、动效及中文分享图说明）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -62,12 +62,12 @@ sed -e 's/\.reveal{opacity:0;transform:translateY(26px);/\.reveal{opacity:1;tran
 ## 3. 设计规范（当前定稿 · 浅色主题）
 
 ### 色板 / 基础
-- 背景 `#f5f6f8`，卡片 `#fff`，文字 `#171a21` / dim `#565d6b` / faint `#959cab`
+- 背景 `#f5f6f8`，卡片 `#fff`，文字 `#171a21` / dim `#565d6b` / faint `#687080`
 - 主色 小红书红 `#ff2442`（deep `#e01a36`，soft `rgba(255,36,66,.08)`），奖项金 `#c9930a`
 - 圆角 16px；阴影 `0 1px 2px + 0 8px 28px rgba(20,24,40,.07)`；hover 上浮 -4px
 - 字体栈 Inter/SF Pro/PingFang；等宽 SF Mono/Menlo（时间、计数、来源标注）
 - 环境光：fixed 定位的红/蓝 radial-gradient（opacity ~.1, blur 50px）
-- 动效：IntersectionObserver `.reveal` 上滑渐入；支持 `prefers-reduced-motion`
+- 动效：首屏保持可见，IntersectionObserver 只为即将从下方进入视口的内容播放渐入效果，支持 `prefers-reduced-motion`。
 
 ### 页面结构（当前）
 ```
@@ -83,8 +83,8 @@ nav（毛玻璃，KL logo + 语言切换；顶部 Experience/Education/Contact �
 - **kicker 区块标题**：不用 h2！红色 `— EXPERIENCE`（mono **18px bold** 大写 + 前置 34px×2px 红横线）
 - **timeline**：左侧 2px 渐变红线，当前公司红圈带光晕、过往灰圈；条目 **h3 17px**（公司红 `·` 中文 — 岗位）；时间 mono 12px 灰；要点红短横 bullet；tag 胶囊
 - **bullet 句式（标杆=小红书条目）**：**动词开头的完整句子**（Lead/Founded/Co-founded/Developed/Contributed/Served/Granted/Optimized/Accelerated/Built/Tuned），**禁止 "LLM:"/"Training:"/"Publication:" 这类分类前缀**；关键术语行内 `<b>` 加粗
-- **折叠组 `<details class="fold" open>`**（核心组件，默认展开，CSS 已泛化不限于 timeline）：白底圆角边框，summary 11.5px 带红色 ▸（open 旋转 90°），右侧 `.cnt` 计数（mono 10px）；内容 `ul.fold-list` 11px 红点 bullet；`.src` 来源标注（mono 9.5px）；`.badge` 红色徽章（如 `CCF-B · IF 3.8`、`EMNLP 2026 Main · 15.4% acceptance`）
-- **教育卡片**：`.edu` 纵向单栏，白卡 padding 18-20px，校名 14.5px、专业 12px、年份 mono 10.5px，内部嵌 fold 子项（11px/内容 10.5px）
+- **折叠组 `<details class="fold" open>`**（核心组件，默认展开，CSS 已泛化不限于 timeline）：白底圆角边框，summary 12.5px 带红色 ▸（open 旋转 90°），右侧 `.cnt` 计数、`.src` 来源标注和 `.badge` 徽章均为 11px。列表正文 12px，间隔 6px。在 720px 及以下，summary 和列表正文用 13px，间隔 9px。保留红色徽章（如 `CCF-B · IF 3.8`、`EMNLP 2026 Main · 15.4% acceptance`）
+- **教育卡片**：`.edu` 纵向单栏，白卡 padding 18-20px，校名 14.5px、专业 12px、年份 mono 11px，内部折叠组沿用工作经历的字号
 
 ## 4. 用户偏好（多轮迭代沉淀，务必遵守）
 
@@ -781,3 +781,8 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-31：产品列表与 EZVideoRepair 多语产品页
 - 中文列表的浏览器标题、平台、产品名和署名补充英文标记。七种非英语产品页按原文标注英文专名，保留本地菜单语言与阿拉伯语方向。共享安装演示也标注英文产品名。英文列表和英文产品页 HTML 保持不变。
 - 从 src/pages/ 重新生成页面，核对 44 个产物。Chrome 对比 10 页及 8 种语言的四步安装引导，文案和链接一致。320、390、1440 像素宽度下文字换行和页面尺寸不变，部分字形边缘有细微渲染差异。没有更换应用版本、媒体或下载地址。上线检查记录在 App 主工作树的 docs/PROJECT_MEMORY.md。
+
+### 2026-12-31：双语首页六项优化
+- 中英文模板加深次要文字颜色、增大列表字号和间距、为工作及教育经历保留 72px 锚点偏移，增加 main 地标、装饰图标隐藏属性与折叠标题焦点框。首屏直接显示，保留下方的入场动效。中文分享图的 Open Graph 和 Twitter 替代文字按原封面本地化。
+- 手机宽度下调整职位标题换行、长链接断行及 arXiv 标注排版。运行 scripts/maintain.py build、check 与 git diff --check。核对生成文件与模板输出、两版正文、每页 66 个链接、URL、锚点和原有语言标记。除中文图片替代文字外，其他头部信息保持不变。
+- Chrome 在 320 至 1440 像素的 16 种宽度检查两版首页，无横向溢出。对照截图检查首屏、论文、媒体和教育区。验证首屏 50 帧保持可见、视口下方的渐入动画、减少动态效果偏好、键盘折叠与聚焦操作、桌面和移动端两个经历锚点的位置。
