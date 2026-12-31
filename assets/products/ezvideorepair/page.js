@@ -122,7 +122,7 @@ document.addEventListener('click', event => {
       }
       if (!video.paused) continue;
       video.play().catch(error => {
-        if (error.name === 'AbortError' || video.error) return;
+        if (error.name === 'AbortError' || video.error || failed.has(video)) return;
         // If autoplay is blocked, one gesture can start the whole group.
         pausedByUser = true;
         updatePlayback();
@@ -144,8 +144,14 @@ document.addEventListener('click', event => {
     };
     video.addEventListener('error', onFailure);
     // A failed AV1 source can still fall back to H.264. Only report the last failure.
-    video.querySelector('source:last-of-type')?.addEventListener('error', onFailure);
-    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) onFailure();
+    const fallback = video.querySelector('source:last-of-type');
+    fallback?.addEventListener('error', onFailure);
+    if (video.error) onFailure();
+    // A cached script can run before source selection, when NETWORK_NO_SOURCE
+    // is transient. Check for missed source errors only after page load.
+    if (fallback) window.addEventListener('load', () => {
+      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) onFailure();
+    }, {once: true});
     // Preloaded clips may have metadata before this deferred script runs.
     const initTimeline = () => {
       timeline.max = video.duration;
