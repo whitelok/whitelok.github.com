@@ -205,17 +205,19 @@
   const folder = '<svg class="symbol" viewBox="0 0 80 80"><path fill="#359edb" d="M3 20q0-5 5-5h22l7 6h35q5 0 5 5v37H3Z"/><rect x="3" y="26" width="74" height="40" rx="5" fill="#67c7fb"/><path stroke="#10689f" stroke-width="4" stroke-linecap="round" d="M33 56l11-20m-8 1 12 19m-21-6h26"/></svg>';
   const pointer = '<svg class="pointer" viewBox="0 0 24 30"><path d="M2 2v23l6-6 5 9 4-2-5-9h9z" fill="#171522" stroke="white" stroke-width="1.7"/></svg>';
   const shield = '<svg width="32" height="36" viewBox="0 0 32 36"><path d="M16 1L2 7v10q0 11 14 18 14-7 14-18V7z" fill="#2773dc"/><path d="m9 18 5 5 9-11" stroke="white" stroke-width="3" fill="none"/></svg>';
+  const english = text => document.documentElement.lang === "en" ? text : `<span lang="en">${text}</span>`;
+  const appName = english("EZVideoRepair");
   const slides = [
-    [installTitle, install, "EZVideoRepair.dmg", "copy", `
+    [installTitle, install.replace("EZVideoRepair", appName), english("EZVideoRepair.dmg"), "copy", `
       <div class="drag">${icon}${pointer}</div>
-      <div>${icon}EZVideoRepair</div><div>${folder}<bdi>${apps}</bdi></div>`],
-    [launchTitle, launch, apps, "", `
-      <div class="row select">${icon}<bdi>EZVideoRepair</bdi>${pointer}</div>`],
+      <div>${icon}${appName}</div><div>${folder}<bdi>${apps}</bdi></div>`],
+    [launchTitle, launch.replace("EZVideoRepair", appName), apps, "", `
+      <div class="row select">${icon}<bdi>${appName}</bdi>${pointer}</div>`],
     [verifyTitle, verify, settings, "security", `
       <div class="row select">${shield}<b>${privacy}</b>${pointer}</div>
       <div>↓ &nbsp; ${security}</div>`],
     [allowTitle, allow, privacy, "security", `
-      <b>${security}</b><div class="row choice"><bdi>EZVideoRepair</bdi>
+      <b>${security}</b><div class="row choice"><bdi>${appName}</bdi>
       <span class="consent">${open}</span></div><div style="text-align:center;padding-block:6px">↓ &nbsp; <span class="consent">${anyway}${pointer}</span></div>`]
   ];
   const dialog = document.createElement("dialog");
