@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-31（补齐小红书与 AWS 合作报道的中英文标题）
+> 最后更新：2026-12-31（补齐小红书与 AWS 合作报道的公众号名称）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -750,3 +750,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-31：补齐小红书与 AWS 合作报道的中英文标题
 - 将小红书媒体列表首篇微信报道的临时文字替换为用户提供的「小红书携手亚马逊云科技，让推荐模型自我迭代」，英文译为「Xiaohongshu Partners with AWS to Build Self-Improving Recommendation Models」。公众号名称仍未确认，保留「微信公众号」和「WeChat」来源标记。
 - 运行 scripts/maintain.py build、check 和 git diff --check。离线 Chrome 在 320、375、390、1440 像素宽度下检查两版标题和链接，并核对桌面、手机截图。两版均为 16 篇，顺序不变。
+
+### 2026-12-31：补齐亚马逊云科技公众号名称
+- 用户确认小红书与 AWS 合作报道来自「亚马逊云科技」。中文首页标注「微信公众号 · 亚马逊云科技」，英文首页标注「WeChat · 亚马逊云科技」。保留标题、链接和列表顺序。
+- 运行 scripts/maintain.py build、check 和 git diff --check。Chrome 在 320、375、390、1440 像素宽度下验证署名完整，无横向溢出，并核对桌面和手机截图。两版均有 16 篇媒体报道，其中 8 条微信报道的公众号名逐一对应。
