@@ -2,7 +2,7 @@
 
 > 用途：供后续 vibe coding 会话复用。包含任务背景、技术经验、设计规范、用户偏好、内容数据源。
 > 产物：`index.html`（英文版）+ `index_zh.html`（中文版，内容一致全翻译）+ `avatar.png`（LinkedIn 头像抠图，当前版本已从页面移除但文件保留）。语言切换为导航栏右上角小胶囊按钮 `.lang-switch`（中文 ⇄ English，12px，勿放回 hero）。
-> 最后更新：2026-12-31（英文首页为中文报道标题标注语言）
+> 最后更新：2026-12-31（中文首页为英文论文和 DailyPapers 标题标注语言）
 
 ## ⚠️ 第一规则（用户明确要求）
 
@@ -14,6 +14,7 @@
 例外：用户明确指定只改某一版时（如中文版头衔"模型工程负责人"仅改 zh 版），按指令执行并在本文件记录差异。
 
 ### 两版已知差异
+- **中文首页英文标题**：英文论文及 DailyPapers 的英文报道仅在标题链接上加 `lang="en"`。中文页面根元素保留 `lang="zh-CN"`。
 - **媒体报道**：英文首页小红书和阿里巴巴的 Press 保留报道原文标题，中文标题链接使用 `lang="zh-CN"`，英文标题沿用页面语言。来源沿用英文首页原有标记，微信来源使用「WeChat · 中文公众号名」。中文首页继续使用「微信公众号 · 中文公众号名」。
 - **学校名称**：用户于 2026-10-10 明确要求英文版 `index.html` 仅显示 Shanghai University、Guangzhou University，不显示中文学校名；中文版保留原有学校名称。
 - **头衔**：EN 用 "Director of Machine Learning Systems"；ZH 用户指定用「**模型工程负责人**」（2026-10-01，4 处：title/meta/hero role/小红书 h3）。
@@ -767,3 +768,7 @@ A spectacular photorealistic ultra-wide 2.2:1 landscape photograph to use as ful
 ### 2026-12-31：英文首页为中文报道标题标注语言
 - 仅在小红书 15 条和阿里巴巴 3 条中文报道的标题链接上添加 `lang="zh-CN"`。DailyPapers 和来源标记沿用页面的英文设置。删除这 18 个属性后，英文 HTML 与修改前逐字节一致，中文首页未变。
 - 运行 scripts/maintain.py build、check 和 git diff --check。Chrome 检查两版首页的语言标记及排版，英文首页两组 Press 在 320、375、390、1440 像素宽度下的截图与修改前完全一致。
+
+### 2026-12-31：中文首页为英文论文和 DailyPapers 标题标注语言
+- 为小红书 18 篇、腾讯 1 篇、上海大学 5 篇、广州大学 1 篇英文论文和 DailyPapers 的 1 条英文报道标题添加 `lang="en"`。移除这 26 个新增属性后，中文 HTML 与原版逐字节一致，英文首页未变。
+- 运行 scripts/maintain.py build、check 和 git diff --check。Chrome 检查两版首页的标题、网址、来源和语言。中文首页的四组论文和 DailyPapers 在 320、375、390、1440 像素宽度下共 20 组前后截图完全一致。
